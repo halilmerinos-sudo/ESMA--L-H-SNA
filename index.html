@@ -1,0 +1,3771 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Günlük Esmâü'l-Hüsnâ Paneli</title>
+<style>
+:root{
+  --bg:#0b1a17; --bg2:#102723; --ink:#f3efe4; --soft:#c9c0a8;
+  --gold:#d9b45f; --gold2:#f0d597; --line:rgba(217,180,95,.28);
+  --em:#1a3a33;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; padding:32px 18px 64px;
+  font-family:"Georgia","Iowan Old Style","Times New Roman",serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1c4038 0%, transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%, #081312 100%);
+  min-height:100vh;
+}
+.wrap{max-width:960px;margin:0 auto}
+header.top{text-align:center;margin-bottom:26px}
+.kicker{letter-spacing:.34em;font-size:11px;text-transform:uppercase;
+  color:var(--gold);margin:0 0 10px}
+header.top h1{
+  margin:0;font-size:clamp(26px,5vw,40px);font-weight:600;
+  background:linear-gradient(90deg,var(--gold2),#fff8e6,var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.today-line{margin:10px 0 0;color:var(--soft);font-size:14px}
+.orn{margin:16px auto 0;width:180px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.orn::after{content:"\2756";position:absolute;top:-11px;left:50%;
+  transform:translateX(-50%);color:var(--gold);font-size:14px;
+  background:transparent;padding:0 8px}
+.card{
+  display:none;
+  background:linear-gradient(160deg,rgba(26,58,51,.92),rgba(11,26,23,.94));
+  border:1px solid var(--line);border-radius:22px;
+  padding:30px 26px 22px;position:relative;overflow:hidden;
+  box-shadow:0 26px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(217,180,95,.16);
+  border-radius:16px;pointer-events:none}
+.card:target{display:block}
+.card.today{display:block}
+body:has(.card:target) .card.today:not(:target){display:none}
+.card-top{display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;position:relative}
+.badge{font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:#0d211d;background:linear-gradient(90deg,var(--gold2),var(--gold));
+  padding:6px 12px;border-radius:999px;font-family:system-ui,sans-serif;font-weight:700}
+.date{font-size:12.5px;color:var(--soft);font-family:system-ui,sans-serif}
+.name-block{text-align:center;padding:24px 6px 6px}
+.arabic{font-size:clamp(44px,9vw,72px);line-height:1.5;color:var(--gold2);
+  font-family:"Traditional Arabic","Amiri","Scheherazade",serif;
+  text-shadow:0 4px 26px rgba(217,180,95,.28);direction:rtl}
+.latin{margin:6px 0 0;font-size:clamp(22px,4vw,30px);font-weight:600;letter-spacing:.02em}
+.mean{max-width:640px;margin:14px auto 24px;text-align:center;
+  font-size:16.5px;line-height:1.8;color:#e9e2cf}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:rgba(255,255,255,.035);border:1px solid rgba(217,180,95,.2);
+  border-radius:16px;padding:18px 18px 14px}
+.box h3{margin:0 0 10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);font-family:system-ui,sans-serif}
+.ico{margin-right:6px}
+.box p{margin:0;font-size:15.5px;line-height:1.85}
+.box footer{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(217,180,95,.25);
+  font-size:12.5px;color:var(--soft);font-family:system-ui,sans-serif}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:22px;flex-wrap:wrap}
+.pager a{color:var(--gold2);text-decoration:none;font-size:13.5px;
+  font-family:system-ui,sans-serif;border:1px solid var(--line);
+  padding:9px 14px;border-radius:999px;transition:.2s}
+.pager a:hover{background:rgba(217,180,95,.14)}
+.pager .mid{border-color:transparent;color:var(--soft)}
+.index{margin-top:34px}
+.index h2{font-size:13px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold);text-align:center;font-family:system-ui,sans-serif;margin:0 0 16px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.chips a{display:flex;align-items:center;gap:8px;text-decoration:none;
+  color:#e7dfc9;background:rgba(255,255,255,.03);border:1px solid rgba(217,180,95,.16);
+  border-radius:12px;padding:9px 11px;font-size:13px;transition:.18s;
+  font-family:system-ui,sans-serif}
+.chips a:hover{border-color:var(--gold);background:rgba(217,180,95,.12);transform:translateY(-1px)}
+.chips b{color:var(--gold);font-size:11px;min-width:20px}
+.chips span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer.note{margin-top:30px;text-align:center;color:#8f8a7a;font-size:12px;
+  line-height:1.8;font-family:system-ui,sans-serif}
+@media(max-width:640px){.pair{grid-template-columns:1fr}}
+
+/* ---- butonlar & araclar ---- */
+.toolbar{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 26px}
+.btn{appearance:none;cursor:pointer;font-family:system-ui,sans-serif;font-size:14px;
+  font-weight:600;letter-spacing:.02em;padding:12px 22px;border-radius:999px;
+  border:1px solid var(--gold);color:#0d211d;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));transition:.2s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:rgba(217,180,95,.08);color:var(--gold2)}
+.panel{display:none;margin-top:8px}
+.panel.open{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vakit-card{background:linear-gradient(160deg,rgba(26,58,51,.92),rgba(11,26,23,.94));
+  border:1px solid var(--line);border-radius:22px;padding:26px 22px;
+  box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.vakit-head{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+select.il{font-family:system-ui,sans-serif;font-size:14px;padding:11px 14px;
+  border-radius:12px;border:1px solid var(--line);background:#0e211d;color:var(--ink);
+  min-width:210px}
+.clock{text-align:center;margin:20px 0 6px}
+.clock .now{font-size:clamp(30px,7vw,44px);color:var(--gold2);letter-spacing:.04em}
+.clock .sub{font-size:13px;color:var(--soft);font-family:system-ui,sans-serif;margin-top:6px}
+.next{margin:14px auto 0;max-width:520px;text-align:center;
+  border:1px dashed rgba(217,180,95,.35);border-radius:14px;padding:12px 14px;
+  font-family:system-ui,sans-serif;font-size:14px;color:#efe7d2}
+.next b{color:var(--gold2)}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:20px}
+.t{background:rgba(255,255,255,.035);border:1px solid rgba(217,180,95,.18);
+  border-radius:14px;padding:14px 10px;text-align:center;font-family:system-ui,sans-serif}
+.t small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.t strong{display:block;font-size:22px;margin-top:7px;font-weight:600;color:#fff8e6}
+.t.active{border-color:var(--gold);background:rgba(217,180,95,.15);
+  box-shadow:0 0 0 1px rgba(217,180,95,.4) inset}
+.meta{margin-top:16px;text-align:center;font-size:12.5px;color:var(--soft);
+  font-family:system-ui,sans-serif;line-height:1.9}
+.warn{margin-top:12px;text-align:center;font-size:13px;color:#f0b8a0;
+  font-family:system-ui,sans-serif}
+
+/* ---- zikirmatik ---- */
+.zk{background:linear-gradient(160deg,rgba(26,58,51,.92),rgba(11,26,23,.94));
+  border:1px solid var(--line);border-radius:22px;padding:26px 22px;
+  box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.zk-head{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.zk-text{text-align:center;margin:22px auto 0;max-width:640px}
+.zk-ar{font-family:"Traditional Arabic","Amiri",serif;direction:rtl;
+  font-size:clamp(24px,5vw,34px);line-height:1.9;color:var(--gold2)}
+.zk-lat{margin:10px 0 0;font-size:15.5px;line-height:1.8;color:#efe8d6}
+.zk-mean{margin:8px 0 0;font-size:13.5px;color:var(--soft);font-family:system-ui,sans-serif}
+.zk-count{margin:22px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.tap{width:186px;height:186px;border-radius:50%;border:2px solid var(--gold);
+  background:radial-gradient(circle at 30% 25%,rgba(240,213,151,.28),rgba(26,58,51,.9));
+  color:#fff8e6;font-family:system-ui,sans-serif;cursor:pointer;transition:.12s;
+  box-shadow:0 16px 40px rgba(0,0,0,.45), inset 0 0 30px rgba(217,180,95,.18)}
+.tap:active{transform:scale(.96)}
+.tap .num{display:block;font-size:56px;font-weight:700;letter-spacing:.02em}
+.tap .lbl{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-top:4px}
+.bar{width:100%;max-width:420px;height:8px;border-radius:99px;
+  background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .25s}
+.zk-info{font-family:system-ui,sans-serif;font-size:13px;color:var(--soft);text-align:center;line-height:1.8}
+.zk-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.mini{cursor:pointer;font-family:system-ui,sans-serif;font-size:13px;padding:9px 15px;
+  border-radius:999px;border:1px solid var(--line);background:rgba(217,180,95,.08);
+  color:var(--gold2);transition:.18s}
+.mini:hover{background:rgba(217,180,95,.18)}
+
+/* ---- yaklasan dini gunler ---- */
+.dini{margin:0 auto 26px;max-width:760px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(217,180,95,.2);border-radius:18px;padding:16px 16px 12px}
+.dini h2{margin:0 0 12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);text-align:center;font-family:system-ui,sans-serif}
+.dini ul{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
+.dini li{background:rgba(11,26,23,.55);border:1px solid rgba(217,180,95,.14);
+  border-radius:13px;padding:11px 12px;font-family:system-ui,sans-serif}
+.dini .ad{display:block;font-size:13.5px;color:#f4ecd8;font-weight:600}
+.dini .tar{display:block;font-size:12px;color:var(--soft);margin-top:3px}
+.dini .kalan{display:inline-block;margin-top:7px;font-size:11.5px;color:#0d211d;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));padding:3px 9px;border-radius:999px;font-weight:700}
+.dini li.yakin{border-color:var(--gold);box-shadow:0 0 0 1px rgba(217,180,95,.25) inset}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top" id="bugun-anchor">
+    <p class="kicker">Esmâü'l-Hüsnâ · Günlük Panel</p>
+    <h1>Günün İsmi, Ayeti ve Hadisi</h1>
+    <p class="today-line">Bugün: 4 Eylül 2026, Cuma</p>
+    <div class="orn"></div>
+  </header>
+
+  <section class="dini" id="dini-panel">
+    <h2>Yaklaşan Dini Günler ve Bayramlar</h2>
+    <ul id="dini-liste"></ul>
+  </section>
+
+  <div class="toolbar">
+    <button class="btn" id="btn-takvim" type="button">❖ 99 Günlük Takvimi Aç</button>
+    <button class="btn ghost" id="btn-vakit" type="button">◑ Namaz Vakitlerini Göster</button>
+    <button class="btn ghost" id="btn-zikir" type="button">✴ Zikirmatik &amp; Salavat</button>
+  </div>
+
+  <section class="panel" id="panel-zikir">
+    <div class="zk">
+      <div class="zk-head">
+        <select class="il" id="zikir-secim" aria-label="Zikir seçimi"></select>
+        <select class="il" id="hedef-secim" aria-label="Hedef sayısı" style="min-width:150px">
+          <option value="33">Hedef: 33</option>
+          <option value="99">Hedef: 99</option>
+          <option value="100" selected>Hedef: 100</option>
+          <option value="313">Hedef: 313</option>
+          <option value="500">Hedef: 500</option>
+          <option value="1000">Hedef: 1000</option>
+          <option value="0">Hedef yok</option>
+        </select>
+      </div>
+      <div class="zk-text">
+        <div class="zk-ar" id="zikir-ar"></div>
+        <p class="zk-lat" id="zikir-lat"></p>
+        <p class="zk-mean" id="zikir-mean"></p>
+      </div>
+      <div class="zk-count">
+        <button class="tap" id="tap" type="button">
+          <span class="num" id="zikir-sayi">0</span>
+          <span class="lbl">Dokun / Say</span>
+        </button>
+        <div class="bar"><i id="zikir-bar"></i></div>
+        <div class="zk-info" id="zikir-info"></div>
+        <div class="zk-actions">
+          <button class="mini" id="zikir-geri" type="button">− 1 Geri Al</button>
+          <button class="mini" id="zikir-sifir" type="button">Bu Zikri Sıfırla</button>
+          <button class="mini" id="zikir-hepsi" type="button">Tüm Kayıtları Sıfırla</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-vakit">
+    <div class="vakit-card">
+      <div class="vakit-head">
+        <select class="il" id="il-secim" aria-label="İl seçimi">
+          <option value="1">01 · Adana</option>
+<option value="2">02 · Adıyaman</option>
+<option value="3">03 · Afyonkarahisar</option>
+<option value="4">04 · Ağrı</option>
+<option value="5">05 · Amasya</option>
+<option value="6">06 · Ankara</option>
+<option value="7">07 · Antalya</option>
+<option value="8">08 · Artvin</option>
+<option value="9">09 · Aydın</option>
+<option value="10">10 · Balıkesir</option>
+<option value="11">11 · Bilecik</option>
+<option value="12">12 · Bingöl</option>
+<option value="13">13 · Bitlis</option>
+<option value="14">14 · Bolu</option>
+<option value="15">15 · Burdur</option>
+<option value="16">16 · Bursa</option>
+<option value="17">17 · Çanakkale</option>
+<option value="18">18 · Çankırı</option>
+<option value="19">19 · Çorum</option>
+<option value="20">20 · Denizli</option>
+<option value="21">21 · Diyarbakır</option>
+<option value="22">22 · Edirne</option>
+<option value="23">23 · Elazığ</option>
+<option value="24">24 · Erzincan</option>
+<option value="25">25 · Erzurum</option>
+<option value="26">26 · Eskişehir</option>
+<option value="27">27 · Gaziantep</option>
+<option value="28">28 · Giresun</option>
+<option value="29">29 · Gümüşhane</option>
+<option value="30">30 · Hakkari</option>
+<option value="31">31 · Hatay</option>
+<option value="32">32 · Isparta</option>
+<option value="33">33 · Mersin</option>
+<option value="34" selected>34 · İstanbul</option>
+<option value="35">35 · İzmir</option>
+<option value="36">36 · Kars</option>
+<option value="37">37 · Kastamonu</option>
+<option value="38">38 · Kayseri</option>
+<option value="39">39 · Kırklareli</option>
+<option value="40">40 · Kırşehir</option>
+<option value="41">41 · Kocaeli</option>
+<option value="42">42 · Konya</option>
+<option value="43">43 · Kütahya</option>
+<option value="44">44 · Malatya</option>
+<option value="45">45 · Manisa</option>
+<option value="46">46 · Kahramanmaraş</option>
+<option value="47">47 · Mardin</option>
+<option value="48">48 · Muğla</option>
+<option value="49">49 · Muş</option>
+<option value="50">50 · Nevşehir</option>
+<option value="51">51 · Niğde</option>
+<option value="52">52 · Ordu</option>
+<option value="53">53 · Rize</option>
+<option value="54">54 · Sakarya</option>
+<option value="55">55 · Samsun</option>
+<option value="56">56 · Siirt</option>
+<option value="57">57 · Sinop</option>
+<option value="58">58 · Sivas</option>
+<option value="59">59 · Tekirdağ</option>
+<option value="60">60 · Tokat</option>
+<option value="61">61 · Trabzon</option>
+<option value="62">62 · Tunceli</option>
+<option value="63">63 · Şanlıurfa</option>
+<option value="64">64 · Uşak</option>
+<option value="65">65 · Van</option>
+<option value="66">66 · Yozgat</option>
+<option value="67">67 · Zonguldak</option>
+<option value="68">68 · Aksaray</option>
+<option value="69">69 · Bayburt</option>
+<option value="70">70 · Karaman</option>
+<option value="71">71 · Kırıkkale</option>
+<option value="72">72 · Batman</option>
+<option value="73">73 · Şırnak</option>
+<option value="74">74 · Bartın</option>
+<option value="75">75 · Ardahan</option>
+<option value="76">76 · Iğdır</option>
+<option value="77">77 · Yalova</option>
+<option value="78">78 · Karabük</option>
+<option value="79">79 · Kilis</option>
+<option value="80">80 · Osmaniye</option>
+<option value="81">81 · Düzce</option>
+        </select>
+        <button class="btn" id="btn-getir" type="button">Vakitleri Getir</button>
+      </div>
+      <div class="clock">
+        <div class="now" id="saat">--:--:--</div>
+        <div class="sub" id="sehir-satir">İl seçip “Vakitleri Getir” butonuna basın</div>
+      </div>
+      <div class="next" id="sonraki">Vakit bilgisi bekleniyor…</div>
+      <div class="times" id="vakit-listesi"></div>
+      <div class="meta" id="vakit-meta"></div>
+      <div class="warn" id="vakit-uyari"></div>
+    </div>
+  </section>
+
+  
+<section class="card today" id="gun-0">
+  <div class="card-top">
+    <span class="badge">1. Gün · 1. İsim</span>
+    <span class="date">4 Eylül 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">اللّٰه</div>
+    <h2 class="latin">Allah</h2>
+  </div>
+  <p class="mean">Varlığı zorunlu olan, bütün kemal sıfatları kendisinde toplayan yüce Zât&#x27;ın özel ismi. Diğer bütün isimler O&#x27;nun sıfatlarıdır.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O Allah ki, O&#x27;ndan başka ilah yoktur. Diriltir ve öldürür.”</p>
+      <footer>A&#x27;râf, 158</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ın doksan dokuz ismi vardır; kim onları ezberler (ve gereğince yaşarsa) cennete girer.”</p>
+      <footer>Buhârî, Tevhid 12</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-98">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-1">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-1">
+  <div class="card-top">
+    <span class="badge">2. Gün · 2. İsim</span>
+    <span class="date">5 Eylül 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الرَّحْمٰن</div>
+    <h2 class="latin">er-Rahmân</h2>
+  </div>
+  <p class="mean">Ayırt etmeksizin bütün yaratılmışlara sonsuz merhamet eden, rızkı ve varlığı herkese ulaştıran.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Rahmân, Kur&#x27;an&#x27;ı öğretti.”</p>
+      <footer>Rahmân, 1-2</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Merhametli olanlara Rahmân da merhamet eder. Yerdekilere merhamet edin ki göktekiler size merhamet etsin.”</p>
+      <footer>Tirmizî, Birr 16</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-0">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-2">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-2">
+  <div class="card-top">
+    <span class="badge">3. Gün · 3. İsim</span>
+    <span class="date">6 Eylül 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الرَّحِيم</div>
+    <h2 class="latin">er-Rahîm</h2>
+  </div>
+  <p class="mean">Ahirette ve özellikle inananlara karşı özel rahmet, şefkat ve ikramla muamele eden.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah, çok bağışlayan, çok merhamet edendir.”</p>
+      <footer>Bakara, 173</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ın rahmeti gazabını geçmiştir.”</p>
+      <footer>Buhârî, Tevhid 15</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-1">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-3">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-3">
+  <div class="card-top">
+    <span class="badge">4. Gün · 4. İsim</span>
+    <span class="date">7 Eylül 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمَلِك</div>
+    <h2 class="latin">el-Melik</h2>
+  </div>
+  <p class="mean">Mülkün gerçek ve mutlak sahibi, hükümranlığı sınırsız olan yegâne hükümdar.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Mutlak hükümran olan Allah, çok yücedir.”</p>
+      <footer>Mü&#x27;minûn, 116</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kıyamet günü Allah şöyle buyurur: &#x27;Melik benim! Nerede yeryüzünün melikleri?&#x27;”</p>
+      <footer>Buhârî, Tefsir 39</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-2">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-4">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-4">
+  <div class="card-top">
+    <span class="badge">5. Gün · 5. İsim</span>
+    <span class="date">8 Eylül 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْقُدُّوس</div>
+    <h2 class="latin">el-Kuddûs</h2>
+  </div>
+  <p class="mean">Her türlü eksiklikten, kusurdan ve noksanlıktan tamamen uzak, mutlak temiz ve mukaddes olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Göklerde ve yerde ne varsa, mutlak hükümran, kutsal Allah&#x27;ı tesbih eder.”</p>
+      <footer>Cum&#x27;a, 1</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Peygamberimiz rükû ve secdesinde &#x27;Sübbûhun Kuddûsün, Rabbü&#x27;l-melâiketi ve&#x27;r-rûh&#x27; derdi.”</p>
+      <footer>Müslim, Salât 223</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-3">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-5">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-5">
+  <div class="card-top">
+    <span class="badge">6. Gün · 6. İsim</span>
+    <span class="date">9 Eylül 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">السَّلَام</div>
+    <h2 class="latin">es-Selâm</h2>
+  </div>
+  <p class="mean">Her türlü noksanlıktan salim olan; kullarını selâmete çıkaran, esenlik veren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, Allah&#x27;tır; O&#x27;ndan başka ilah yoktur. Melik&#x27;tir, Kuddûs&#x27;tür, Selâm&#x27;dır.”</p>
+      <footer>Haşr, 23</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allahım! Selâm Sen&#x27;sin, selâmet Sen&#x27;dendir. Ey ikram ve celâl sahibi, ne mübareksin.”</p>
+      <footer>Müslim, Mesâcid 135</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-4">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-6">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-6">
+  <div class="card-top">
+    <span class="badge">7. Gün · 7. İsim</span>
+    <span class="date">10 Eylül 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُؤْمِن</div>
+    <h2 class="latin">el-Mü&#x27;min</h2>
+  </div>
+  <p class="mean">Güven veren, kalplere emniyet yerleştiren, verdiği sözde mutlak sadık olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Onlar ki inandılar ve kalpleri Allah&#x27;ı anmakla huzur bulur.”</p>
+      <footer>Ra&#x27;d, 28</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Mü&#x27;min, insanların kendisine güvendiği kimsedir.”</p>
+      <footer>Nesâî, Îmân 8</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-5">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-7">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-7">
+  <div class="card-top">
+    <span class="badge">8. Gün · 8. İsim</span>
+    <span class="date">11 Eylül 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُهَيْمِن</div>
+    <h2 class="latin">el-Muheymin</h2>
+  </div>
+  <p class="mean">Her şeyi gözetip koruyan, bütün varlığı denetimi altında tutan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Rabbin her şeyi gözetlemektedir.”</p>
+      <footer>Fecr, 14</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ı görüyormuşçasına O&#x27;na kulluk et; sen O&#x27;nu görmesen de O seni görür.”</p>
+      <footer>Buhârî, Îmân 37</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-6">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-8">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-8">
+  <div class="card-top">
+    <span class="badge">9. Gün · 9. İsim</span>
+    <span class="date">12 Eylül 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْعَزِيز</div>
+    <h2 class="latin">el-Azîz</h2>
+  </div>
+  <p class="mean">Mutlak güç ve izzet sahibi; asla yenilmeyen, dilediğini yapmaya muktedir olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“İzzet Allah&#x27;ın, Peygamberinin ve inananlarındır.”</p>
+      <footer>Münâfikûn, 8</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kim Allah için tevazu gösterirse, Allah onu yükseltir.”</p>
+      <footer>Müslim, Birr 69</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-7">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-9">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-9">
+  <div class="card-top">
+    <span class="badge">10. Gün · 10. İsim</span>
+    <span class="date">13 Eylül 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْجَبَّار</div>
+    <h2 class="latin">el-Cebbâr</h2>
+  </div>
+  <p class="mean">Kırılanı onaran, iradesini her durumda gerçekleştiren, kudretiyle dilediğini düzelten.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Azîz&#x27;dir, Cebbâr&#x27;dır, Mütekebbir&#x27;dir. Allah, onların ortak koştuklarından yücedir.”</p>
+      <footer>Haşr, 23</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kalbi kırılmış kimseye yardım eden, Allah&#x27;ın yardımını yanında bulur.”</p>
+      <footer>Buhârî, Mezâlim 3 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-8">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-10">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-10">
+  <div class="card-top">
+    <span class="badge">11. Gün · 11. İsim</span>
+    <span class="date">14 Eylül 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُتَكَبِّر</div>
+    <h2 class="latin">el-Mütekebbir</h2>
+  </div>
+  <p class="mean">Büyüklük ve ululuk yalnızca kendisine yakışan; her şeyden münezzeh ve yüce olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Büyüklük göklerde ve yerde O&#x27;na aittir.”</p>
+      <footer>Câsiye, 37</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Azamet izârım, kibriyâ ridâmdır; kim bunlarda benimle çekişirse ona azap ederim.”</p>
+      <footer>Müslim, Birr 136</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-9">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-11">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-11">
+  <div class="card-top">
+    <span class="badge">12. Gün · 12. İsim</span>
+    <span class="date">15 Eylül 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْخَالِق</div>
+    <h2 class="latin">el-Hâlık</h2>
+  </div>
+  <p class="mean">Yoktan var eden, her şeyi ölçüsüyle ve hikmetle takdir edip yaratan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, yaratan, kusursuzca var eden, şekil verendir.”</p>
+      <footer>Haşr, 24</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ın yarattığı hiçbir şeyde hikmetsizlik yoktur; her şeyi bir ölçüyle yaratmıştır.”</p>
+      <footer>Müslim, Kader 18 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-10">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-12">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-12">
+  <div class="card-top">
+    <span class="badge">13. Gün · 13. İsim</span>
+    <span class="date">16 Eylül 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْبَارِئ</div>
+    <h2 class="latin">el-Bâri&#x27;</h2>
+  </div>
+  <p class="mean">Yarattıklarını birbirine uygun, kusursuz bir düzen ve âhenk içinde var eden.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, yaratan, var edip düzene koyan Allah&#x27;tır.”</p>
+      <footer>Haşr, 24</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah her işi en güzel ve en sağlam biçimde yapmayı emretmiştir.”</p>
+      <footer>Müslim, Sayd 57</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-11">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-13">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-13">
+  <div class="card-top">
+    <span class="badge">14. Gün · 14. İsim</span>
+    <span class="date">17 Eylül 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُصَوِّر</div>
+    <h2 class="latin">el-Musavvir</h2>
+  </div>
+  <p class="mean">Her varlığa kendine has, benzersiz bir sûret ve görünüm veren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Sizi ana rahminde dilediği gibi şekillendiren O&#x27;dur.”</p>
+      <footer>Âl-i İmrân, 6</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah kişinin sûretine ve malına değil, kalbine ve ameline bakar.”</p>
+      <footer>Müslim, Birr 34</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-12">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-14">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-14">
+  <div class="card-top">
+    <span class="badge">15. Gün · 15. İsim</span>
+    <span class="date">18 Eylül 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْغَفَّار</div>
+    <h2 class="latin">el-Gaffâr</h2>
+  </div>
+  <p class="mean">Günahları tekrar tekrar örten, kullarının kusurlarını bağışlamayı seven.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Rabbinizden bağışlanma dileyin; O çok bağışlayıcıdır.”</p>
+      <footer>Nûh, 10</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kul günah işleyip &#x27;Rabbim, günahımı bağışla&#x27; derse, Allah onu bağışlar.”</p>
+      <footer>Buhârî, Tevhid 35</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-13">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-15">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-15">
+  <div class="card-top">
+    <span class="badge">16. Gün · 16. İsim</span>
+    <span class="date">19 Eylül 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْقَهَّار</div>
+    <h2 class="latin">el-Kahhâr</h2>
+  </div>
+  <p class="mean">Her şeye mutlak surette galip olan, iradesi karşısında hiçbir güç duramayan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, kullarının üstünde mutlak hâkimiyet sahibidir; hikmet sahibidir, her şeyi bilir.”</p>
+      <footer>En&#x27;âm, 18</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Güçlü kimse, öfkelendiğinde nefsine galip gelendir.”</p>
+      <footer>Buhârî, Edeb 76</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-14">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-16">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-16">
+  <div class="card-top">
+    <span class="badge">17. Gün · 17. İsim</span>
+    <span class="date">20 Eylül 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْوَهَّاب</div>
+    <h2 class="latin">el-Vehhâb</h2>
+  </div>
+  <p class="mean">Karşılık beklemeksizin bol bol veren, nimetlerini sebepsiz ihsan eden.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Rabbimiz! Bize katından rahmet bağışla; şüphesiz Sen çok bağışta bulunansın.”</p>
+      <footer>Âl-i İmrân, 8</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Veren el, alan elden hayırlıdır.”</p>
+      <footer>Buhârî, Zekât 18</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-15">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-17">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-17">
+  <div class="card-top">
+    <span class="badge">18. Gün · 18. İsim</span>
+    <span class="date">21 Eylül 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الرَّزَّاق</div>
+    <h2 class="latin">er-Razzâk</h2>
+  </div>
+  <p class="mean">Her canlının rızkını yaratan ve zamanında ulaştıran.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz rızık veren, güç ve kuvvet sahibi olan yalnız Allah&#x27;tır.”</p>
+      <footer>Zâriyât, 58</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;a hakkıyla tevekkül etseydiniz, kuşların rızıklandırıldığı gibi rızıklandırılırdınız.”</p>
+      <footer>Tirmizî, Zühd 33</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-16">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-18">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-18">
+  <div class="card-top">
+    <span class="badge">19. Gün · 19. İsim</span>
+    <span class="date">22 Eylül 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْفَتَّاح</div>
+    <h2 class="latin">el-Fettâh</h2>
+  </div>
+  <p class="mean">Kapalı kapıları açan, zorlukları kolaylaştıran, hükmüyle meseleleri çözen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, en iyi hüküm verendir, her şeyi bilendir.”</p>
+      <footer>Sebe&#x27;, 26</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kolaylaştırın, güçleştirmeyin; müjdeleyin, nefret ettirmeyin.”</p>
+      <footer>Buhârî, İlim 11</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-17">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-19">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-19">
+  <div class="card-top">
+    <span class="badge">20. Gün · 20. İsim</span>
+    <span class="date">23 Eylül 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْعَلِيم</div>
+    <h2 class="latin">el-Alîm</h2>
+  </div>
+  <p class="mean">Olmuşu, olanı ve olacağı; gizli ve açık her şeyi eksiksiz bilen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, her şeyi bilendir.”</p>
+      <footer>Bakara, 29</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İlim öğrenmek için yola çıkanın yolunu Allah cennete çevirir.”</p>
+      <footer>Müslim, Zikir 39</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-18">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-20">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-20">
+  <div class="card-top">
+    <span class="badge">21. Gün · 21. İsim</span>
+    <span class="date">24 Eylül 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْقَابِض</div>
+    <h2 class="latin">el-Kâbız</h2>
+  </div>
+  <p class="mean">Dilediğinde daraltan, rızkı ve imkânları hikmetiyle kısan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah daraltır ve genişletir; O&#x27;na döndürüleceksiniz.”</p>
+      <footer>Bakara, 245</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Daraltan da genişleten de Allah&#x27;tır; ben ancak O&#x27;na tevekkül ederim.”</p>
+      <footer>Tirmizî, Buyû&#x27; 73</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-19">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-21">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-21">
+  <div class="card-top">
+    <span class="badge">22. Gün · 22. İsim</span>
+    <span class="date">25 Eylül 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْبَاسِط</div>
+    <h2 class="latin">el-Bâsıt</h2>
+  </div>
+  <p class="mean">Rızkı ve gönülleri genişleten, ferahlık ve bereket veren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah dilediğine hesapsız rızık verir.”</p>
+      <footer>Bakara, 212</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Sadaka verenin malı eksilmez; Allah onu bereketle genişletir.”</p>
+      <footer>Müslim, Birr 69</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-20">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-22">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-22">
+  <div class="card-top">
+    <span class="badge">23. Gün · 23. İsim</span>
+    <span class="date">26 Eylül 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْخَافِض</div>
+    <h2 class="latin">el-Hâfıd</h2>
+  </div>
+  <p class="mean">Hak edeni alçaltan, büyüklenenleri düşüren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Onu (kıyameti) kimileri alçaltır, kimileri yükseltir.”</p>
+      <footer>Vâkıa, 3</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kim büyüklük taslarsa Allah onu alçaltır.”</p>
+      <footer>Müslim, Birr 69</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-21">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-23">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-23">
+  <div class="card-top">
+    <span class="badge">24. Gün · 24. İsim</span>
+    <span class="date">27 Eylül 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الرَّافِع</div>
+    <h2 class="latin">er-Râfi&#x27;</h2>
+  </div>
+  <p class="mean">Dilediği kulunun derecesini ve şerefini yükselten.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah, içinizden inananları ve kendilerine ilim verilenleri derecelerle yükseltir.”</p>
+      <footer>Mücâdele, 11</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah bu Kur&#x27;an ile bir kavmi yükseltir, başkalarını alçaltır.”</p>
+      <footer>Müslim, İmâre 269</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-22">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-24">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-24">
+  <div class="card-top">
+    <span class="badge">25. Gün · 25. İsim</span>
+    <span class="date">28 Eylül 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُعِزُّ</div>
+    <h2 class="latin">el-Muizz</h2>
+  </div>
+  <p class="mean">İzzet ve şeref veren, kullarını ağırlayan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Dilediğini yüceltirsin, dilediğini alçaltırsın. Hayır Senin elindedir.”</p>
+      <footer>Âl-i İmrân, 26</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kim Allah rızası için bir şeyi terk ederse, Allah ona daha hayırlısını verir.”</p>
+      <footer>Ahmed, Müsned V, 363</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-23">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-25">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-25">
+  <div class="card-top">
+    <span class="badge">26. Gün · 26. İsim</span>
+    <span class="date">29 Eylül 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُذِلُّ</div>
+    <h2 class="latin">el-Müzill</h2>
+  </div>
+  <p class="mean">Zulmedeni ve küstahlık edeni zıllete düşüren, hikmetiyle alçaltan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Dilediğini yüceltir, dilediğini alçaltırsın.”</p>
+      <footer>Âl-i İmrân, 26</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Zulme uğrayanın duası kabul edilir; Allah zalime mühlet verir ama ihmal etmez.”</p>
+      <footer>Buhârî, Mezâlim 9 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-24">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-26">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-26">
+  <div class="card-top">
+    <span class="badge">27. Gün · 27. İsim</span>
+    <span class="date">30 Eylül 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">السَّمِيع</div>
+    <h2 class="latin">es-Semî&#x27;</h2>
+  </div>
+  <p class="mean">Her sesi, her fısıltıyı ve içten geçen yakarışı eksiksiz duyan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Rabbim duayı işitendir.”</p>
+      <footer>İbrâhîm, 39</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Siz sağıra ya da uzaktakine seslenmiyorsunuz; çağırdığınız Allah işitendir, size çok yakındır.”</p>
+      <footer>Buhârî, Megâzî 38</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-25">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-27">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-27">
+  <div class="card-top">
+    <span class="badge">28. Gün · 28. İsim</span>
+    <span class="date">1 Ekim 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْبَصِير</div>
+    <h2 class="latin">el-Basîr</h2>
+  </div>
+  <p class="mean">Gizli açık her şeyi gören; hiçbir ayrıntı görüşünden kaçmayan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah kullarını hakkıyla görendir.”</p>
+      <footer>Âl-i İmrân, 15</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İhsân, Allah&#x27;ı görüyormuş gibi kulluk etmektir.”</p>
+      <footer>Müslim, Îmân 1</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-26">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-28">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-28">
+  <div class="card-top">
+    <span class="badge">29. Gün · 29. İsim</span>
+    <span class="date">2 Ekim 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْحَكَم</div>
+    <h2 class="latin">el-Hakem</h2>
+  </div>
+  <p class="mean">Mutlak adaletle hüküm veren; son ve değişmez kararın sahibi.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah aranızda hüküm verecektir.”</p>
+      <footer>Hac, 56</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Hakem yalnız Allah&#x27;tır; hüküm de O&#x27;na aittir.”</p>
+      <footer>Ebu Dâvûd, Edeb 62</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-27">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-29">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-29">
+  <div class="card-top">
+    <span class="badge">30. Gün · 30. İsim</span>
+    <span class="date">3 Ekim 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْعَدْل</div>
+    <h2 class="latin">el-Adl</h2>
+  </div>
+  <p class="mean">Mutlak adalet sahibi; asla zulmetmeyen, herkese hakkını veren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah zerre kadar haksızlık etmez.”</p>
+      <footer>Nisâ, 40</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Adaletli davrananlar kıyamet günü nûrdan minberler üzerinde olacaktır.”</p>
+      <footer>Müslim, İmâre 18</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-28">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-30">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-30">
+  <div class="card-top">
+    <span class="badge">31. Gün · 31. İsim</span>
+    <span class="date">4 Ekim 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">اللَّطِيف</div>
+    <h2 class="latin">el-Latîf</h2>
+  </div>
+  <p class="mean">En ince işleri bilen ve kullarına fark edilmeyen yollarla lütufta bulunan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah kullarına karşı çok lütufkârdır.”</p>
+      <footer>Şûrâ, 19</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah nazikttir, naziklikten hoşlanır; yumuşaklığa verdiğini kabalığa vermez.”</p>
+      <footer>Müslim, Birr 77</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-29">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-31">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-31">
+  <div class="card-top">
+    <span class="badge">32. Gün · 32. İsim</span>
+    <span class="date">5 Ekim 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْخَبِير</div>
+    <h2 class="latin">el-Habîr</h2>
+  </div>
+  <p class="mean">Her şeyin iç yüzünden, gizli sebep ve niyetlerden haberdar olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, kullarından haberdardır, her şeyi görür.”</p>
+      <footer>İsrâ, 30</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Ameller niyetlere göredir; herkes niyet ettiğinin karşılığını alır.”</p>
+      <footer>Buhârî, Bedü&#x27;l-vahy 1</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-30">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-32">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-32">
+  <div class="card-top">
+    <span class="badge">33. Gün · 33. İsim</span>
+    <span class="date">6 Ekim 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْحَلِيم</div>
+    <h2 class="latin">el-Halîm</h2>
+  </div>
+  <p class="mean">Hemen cezalandırmayan, kullarının hatalarına karşı son derece sabırlı olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah çok bağışlayandır, çok halimdir.”</p>
+      <footer>Bakara, 225</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ın sevdiği iki haslet vardır: yumuşak huyluluk ve ağırbaşlılık.”</p>
+      <footer>Müslim, Îmân 25</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-31">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-33">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-33">
+  <div class="card-top">
+    <span class="badge">34. Gün · 34. İsim</span>
+    <span class="date">7 Ekim 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْعَظِيم</div>
+    <h2 class="latin">el-Azîm</h2>
+  </div>
+  <p class="mean">Azameti ve büyüklüğü sınırsız olan; akılların kavrayışını aşan yüce.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, yüceler yücesidir, azamet sahibidir.”</p>
+      <footer>Bakara, 255</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Sübhâne Rabbiye&#x27;l-Azîm demek rükûun tesbihidir.”</p>
+      <footer>Ebu Dâvûd, Salât 151</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-32">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-34">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-34">
+  <div class="card-top">
+    <span class="badge">35. Gün · 35. İsim</span>
+    <span class="date">8 Ekim 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْغَفُور</div>
+    <h2 class="latin">el-Gafûr</h2>
+  </div>
+  <p class="mean">Günahları kusursuzca bağışlayan, tevbe edeni geri çevirmeyen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Ey kullarım! Allah&#x27;ın rahmetinden umut kesmeyin.”</p>
+      <footer>Zümer, 53</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah, kulunun tevbesine, kaybettiği devesini bulan adamdan daha çok sevinir.”</p>
+      <footer>Müslim, Tevbe 7</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-33">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-35">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-35">
+  <div class="card-top">
+    <span class="badge">36. Gün · 36. İsim</span>
+    <span class="date">9 Ekim 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الشَّكُور</div>
+    <h2 class="latin">eş-Şekûr</h2>
+  </div>
+  <p class="mean">Küçük ameli bile bol karşılıkla ödüllendiren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şükrederseniz size nimetimi artırırım.”</p>
+      <footer>İbrâhîm, 7</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İnsanlara şükretmeyen Allah&#x27;a da şükretmez.”</p>
+      <footer>Tirmizî, Birr 35</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-34">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-36">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-36">
+  <div class="card-top">
+    <span class="badge">37. Gün · 37. İsim</span>
+    <span class="date">10 Ekim 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْعَلِيُّ</div>
+    <h2 class="latin">el-Aliyy</h2>
+  </div>
+  <p class="mean">Her türlü noksanlıktan yüce, şanı ve mertebesi en üstün olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, yücedir, büyüktür.”</p>
+      <footer>Şûrâ, 4</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Rabbimiz her gece kullarına yönelir: &#x27;Bana dua eden var mı ki ona cevap verelim?&#x27;”</p>
+      <footer>Buhârî, Teheccüd 14</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-35">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-37">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-37">
+  <div class="card-top">
+    <span class="badge">38. Gün · 38. İsim</span>
+    <span class="date">11 Ekim 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْكَبِير</div>
+    <h2 class="latin">el-Kebîr</h2>
+  </div>
+  <p class="mean">Büyüklüğünün sınırı olmayan; her şeyden yüce ve ulu olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, gaybı ve görüneni bilendir; büyüktür, yücedir.”</p>
+      <footer>Ra&#x27;d, 9</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Namaza &#x27;Allâhü ekber&#x27; ile başlanır; büyüklük yalnız O&#x27;na aittir.”</p>
+      <footer>Ebu Dâvûd, Salât 73 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-36">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-38">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-38">
+  <div class="card-top">
+    <span class="badge">39. Gün · 39. İsim</span>
+    <span class="date">12 Ekim 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْحَفِيظ</div>
+    <h2 class="latin">el-Hafîz</h2>
+  </div>
+  <p class="mean">Her şeyi koruyup gözeten; yapılan hiçbir şeyi kaybetmeyen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Rabbim her şeyi koruyup gözetendir.”</p>
+      <footer>Hûd, 57</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ı gözet ki O da seni gözetsin.”</p>
+      <footer>Tirmizî, Kıyâmet 59</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-37">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-39">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-39">
+  <div class="card-top">
+    <span class="badge">40. Gün · 40. İsim</span>
+    <span class="date">13 Ekim 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُقِيت</div>
+    <h2 class="latin">el-Mukît</h2>
+  </div>
+  <p class="mean">Bütün canlıların gıdasını ve manevi azığını veren, gücünü ayakta tutan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah her şeye gücü yetendir, her şeyi gözetip karşılığını verendir.”</p>
+      <footer>Nisâ, 85</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İnsanoğluna belini doğrultacak birkaç lokma yeter.”</p>
+      <footer>Tirmizî, Zühd 47</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-38">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-40">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-40">
+  <div class="card-top">
+    <span class="badge">41. Gün · 41. İsim</span>
+    <span class="date">14 Ekim 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْحَسِيب</div>
+    <h2 class="latin">el-Hasîb</h2>
+  </div>
+  <p class="mean">Kullarının hesabını gören ve kendisine güvenene yeten.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah bize yeter; O ne güzel vekildir.”</p>
+      <footer>Âl-i İmrân, 173</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kim Allah&#x27;a tevekkül ederse Allah ona yeter.”</p>
+      <footer>Tirmizî, Davât 108 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-39">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-41">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-41">
+  <div class="card-top">
+    <span class="badge">42. Gün · 42. İsim</span>
+    <span class="date">15 Ekim 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْجَلِيل</div>
+    <h2 class="latin">el-Celîl</h2>
+  </div>
+  <p class="mean">Celâl ve ululuk sahibi; heybeti karşısında kalplerin titrediği yüce.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Celâl ve ikram sahibi Rabbinin adı ne yücedir.”</p>
+      <footer>Rahmân, 78</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ın celâli karşısında birbirini sevenler için nûrdan minberler vardır.”</p>
+      <footer>Müslim, Birr 37</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-40">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-42">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-42">
+  <div class="card-top">
+    <span class="badge">43. Gün · 43. İsim</span>
+    <span class="date">16 Ekim 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْكَرِيم</div>
+    <h2 class="latin">el-Kerîm</h2>
+  </div>
+  <p class="mean">İstemeden veren, hataları bağışlaıyp ikramını esirgemeyen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Rabbim zengindir, çok ikram sahibidir.”</p>
+      <footer>Neml, 40</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah kerîmdir, kerem sahiplerini sever.”</p>
+      <footer>Tirmizî, Edeb 41 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-41">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-43">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-43">
+  <div class="card-top">
+    <span class="badge">44. Gün · 44. İsim</span>
+    <span class="date">17 Ekim 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الرَّقِيب</div>
+    <h2 class="latin">er-Rakîb</h2>
+  </div>
+  <p class="mean">Her an her şeyi gözetleyen; kullarının hiçbir hâlini gözden kaçırmayan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah üzerinizde gözetleyicidir.”</p>
+      <footer>Nisâ, 1</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Yalnız kaldığında da Allah&#x27;tan haya et.”</p>
+      <footer>Tirmizî, Birr 61 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-42">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-44">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-44">
+  <div class="card-top">
+    <span class="badge">45. Gün · 45. İsim</span>
+    <span class="date">18 Ekim 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُجِيب</div>
+    <h2 class="latin">el-Mucîb</h2>
+  </div>
+  <p class="mean">Dualara karşılık veren, ihtiyaç sahibinin çağrısını cevapsız bırakmayan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Bana dua edin, size cevap vereyim.”</p>
+      <footer>Mü&#x27;min, 60</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Dua ibadetin özüdür.”</p>
+      <footer>Tirmizî, Davât 1</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-43">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-45">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-45">
+  <div class="card-top">
+    <span class="badge">46. Gün · 46. İsim</span>
+    <span class="date">19 Ekim 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْوَاسِع</div>
+    <h2 class="latin">el-Vâsi&#x27;</h2>
+  </div>
+  <p class="mean">Rahmeti, ilmi ve lütfu her şeyi kuşatacak kadar geniş olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Rahmetim her şeyi kuşatmıştır.”</p>
+      <footer>A&#x27;râf, 156</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ın rahmeti, hiç kimsenin umudunu kesmesine yer bırakmayacak kadar geniştir.”</p>
+      <footer>Müslim, Tevbe 22 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-44">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-46">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-46">
+  <div class="card-top">
+    <span class="badge">47. Gün · 47. İsim</span>
+    <span class="date">20 Ekim 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْحَكِيم</div>
+    <h2 class="latin">el-Hakîm</h2>
+  </div>
+  <p class="mean">Bütün işlerinde sonsuz hikmet bulunan; hiçbir fiili boşuna olmayan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, her şeyi bilendir, hikmet sahibidir.”</p>
+      <footer>Bakara, 32</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Hikmet mü&#x27;minin yitik malıdır; nerede bulursa alır.”</p>
+      <footer>Tirmizî, İlim 19 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-45">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-47">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-47">
+  <div class="card-top">
+    <span class="badge">48. Gün · 48. İsim</span>
+    <span class="date">21 Ekim 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْوَدُود</div>
+    <h2 class="latin">el-Vedûd</h2>
+  </div>
+  <p class="mean">Kullarını çok seven ve sevilmeye en çok lâyık olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O çok bağışlayandır, çok sevendir.”</p>
+      <footer>Hûd, 90</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah bir kulu sevdiğinde Cebrail&#x27;e &#x27;Ben onu sevdim, sen de sev&#x27; buyurur.”</p>
+      <footer>Buhârî, Edeb 41</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-46">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-48">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-48">
+  <div class="card-top">
+    <span class="badge">49. Gün · 49. İsim</span>
+    <span class="date">22 Ekim 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمَجِيد</div>
+    <h2 class="latin">el-Mecîd</h2>
+  </div>
+  <p class="mean">Şeref ve şöhreti en yüce olan; yüceliği ihsanıyla birleşen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, arşın sahibidir, çok yücedir.”</p>
+      <footer>Burûc, 15</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Ey Allah&#x27;ım! İbrahim&#x27;e rahmet ettiğin gibi bize de rahmet et; şüphesiz Sen övülensıin, yücesin.”</p>
+      <footer>Buhârî, Davât 32</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-47">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-49">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-49">
+  <div class="card-top">
+    <span class="badge">50. Gün · 50. İsim</span>
+    <span class="date">23 Ekim 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْبَاعِث</div>
+    <h2 class="latin">el-Bâis</h2>
+  </div>
+  <p class="mean">Ölüleri dirilten; kalpleri gafletten uyandıran, peygamberler gönderen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah ölüleri diriltecektir.”</p>
+      <footer>Hac, 7</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İnsanlar kıyamet günü yalınayak ve çıplak olarak dirilecektir.”</p>
+      <footer>Buhârî, Rikâk 45</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-48">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-50">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-50">
+  <div class="card-top">
+    <span class="badge">51. Gün · 51. İsim</span>
+    <span class="date">24 Ekim 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الشَّهِيد</div>
+    <h2 class="latin">eş-Şehîd</h2>
+  </div>
+  <p class="mean">Her şeye tanık olan; hiçbir şey bilgisi dışında gerçekleşmeyen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah her şeye şahittir.”</p>
+      <footer>Mücâdele, 6</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Şahitliği doğru yapın; Allah her şeyi gören ve bilendir.”</p>
+      <footer>Buhârî, Şehâdât 30 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-49">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-51">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-51">
+  <div class="card-top">
+    <span class="badge">52. Gün · 52. İsim</span>
+    <span class="date">25 Ekim 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْحَقُّ</div>
+    <h2 class="latin">el-Hak</h2>
+  </div>
+  <p class="mean">Varlığı ve ilahî sıfatları hiç değişmeyen mutlak gerçek.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“İşte böyle; çünkü Allah Hakk&#x27;tır.”</p>
+      <footer>Hac, 6</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allahım! Sen Hakk&#x27;sın, sözün hak, vaadin haktır.”</p>
+      <footer>Buhârî, Teheccüd 1</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-50">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-52">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-52">
+  <div class="card-top">
+    <span class="badge">53. Gün · 53. İsim</span>
+    <span class="date">26 Ekim 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْوَكِيل</div>
+    <h2 class="latin">el-Vekîl</h2>
+  </div>
+  <p class="mean">Kendisine güvenenlerin işlerini en iyi şekilde üzerine alan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah&#x27;a tevekkül et; vekil olarak Allah yeter.”</p>
+      <footer>Ahzâb, 3</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Deveni bağla, sonra Allah&#x27;a tevekkül et.”</p>
+      <footer>Tirmizî, Kıyâmet 60 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-51">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-53">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-53">
+  <div class="card-top">
+    <span class="badge">54. Gün · 54. İsim</span>
+    <span class="date">27 Ekim 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْقَوِيُّ</div>
+    <h2 class="latin">el-Kaviyy</h2>
+  </div>
+  <p class="mean">Kudreti sonsuz olan; hiçbir iş karşısında aciz kalmayan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah çok güçlüdür, çok çetin cezalandırıcıdır.”</p>
+      <footer>Enfâl, 52</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Güçlü mü&#x27;min, zayıf mü&#x27;minden Allah katında daha hayırlıdır.”</p>
+      <footer>Müslim, Kader 34</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-52">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-54">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-54">
+  <div class="card-top">
+    <span class="badge">55. Gün · 55. İsim</span>
+    <span class="date">28 Ekim 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمَتِين</div>
+    <h2 class="latin">el-Metîn</h2>
+  </div>
+  <p class="mean">Kudreti sarsılmaz, sağlam ve dayanıklı olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah&#x27;ın kuvveti çok sağlamdır.”</p>
+      <footer>Zâriyât, 58</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Amellerin en hayırlısı az da olsa devamlı olanıdır.”</p>
+      <footer>Buhârî, Rikâk 18</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-53">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-55">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-55">
+  <div class="card-top">
+    <span class="badge">56. Gün · 56. İsim</span>
+    <span class="date">29 Ekim 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْوَلِيُّ</div>
+    <h2 class="latin">el-Veliyy</h2>
+  </div>
+  <p class="mean">Dostlarının koruyucusu ve yardımcısı; işlerini üzerine alan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah, inananların dostudur.”</p>
+      <footer>Bakara, 257</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kim Allah&#x27;ın dostuna düşmanlık ederse, Allah ona harp ilan eder.”</p>
+      <footer>Buhârî, Rikâk 38</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-54">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-56">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-56">
+  <div class="card-top">
+    <span class="badge">57. Gün · 57. İsim</span>
+    <span class="date">30 Ekim 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْحَمِيد</div>
+    <h2 class="latin">el-Hamîd</h2>
+  </div>
+  <p class="mean">Bütün övügülere gerçekte yalnız kendisi lâyık olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Hamd, âlemlerin Rabbi Allah&#x27;a mahsustur.”</p>
+      <footer>Fâtiha, 2</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Elhamdülillah, mizanı dolduran sözdür.”</p>
+      <footer>Müslim, Tahâret 1</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-55">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-57">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-57">
+  <div class="card-top">
+    <span class="badge">58. Gün · 58. İsim</span>
+    <span class="date">31 Ekim 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُحْصِي</div>
+    <h2 class="latin">el-Muhsî</h2>
+  </div>
+  <p class="mean">Her şeyin sayısını ve hesabını tek tek bilen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, her şeyi tek tek saymıştır.”</p>
+      <footer>Cin, 28</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kim yüz kere &#x27;Sübhânallâh&#x27; derse, ona bin sevap yazılır.”</p>
+      <footer>Müslim, Zikir 37</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-56">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-58">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-58">
+  <div class="card-top">
+    <span class="badge">59. Gün · 59. İsim</span>
+    <span class="date">1 Kasım 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُبْدِئ</div>
+    <h2 class="latin">el-Mübdî&#x27;</h2>
+  </div>
+  <p class="mean">Her şeyi örneksiz olarak ilk kez var eden.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Yaratmayı ilk defa başlatan O&#x27;dur.”</p>
+      <footer>Rûm, 27</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah vardı, O&#x27;ndan başka hiçbir şey yoktu.”</p>
+      <footer>Buhârî, Bedü&#x27;l-halk 1</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-57">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-59">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-59">
+  <div class="card-top">
+    <span class="badge">60. Gün · 60. İsim</span>
+    <span class="date">2 Kasım 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُعِيد</div>
+    <h2 class="latin">el-Muîd</h2>
+  </div>
+  <p class="mean">Yarattıklarını öldürdükten sonra yeniden diriltip döndüren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Sonra onu tekrar yaratacak olan da O&#x27;dur.”</p>
+      <footer>Rûm, 27</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İlk yaratmayı yapan, yeniden yaratmaya elbette gücü yetendir.”</p>
+      <footer>Buhârî, Tefsir 30 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-58">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-60">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-60">
+  <div class="card-top">
+    <span class="badge">61. Gün · 61. İsim</span>
+    <span class="date">3 Kasım 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُحْيِي</div>
+    <h2 class="latin">el-Muhyî</h2>
+  </div>
+  <p class="mean">Hayat veren; canı ve diriliği yaratan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Ölü toprağa hayat veririz.”</p>
+      <footer>Yâsîn, 33</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ım! Bizi diriltensin, öldürensin; dönüş yalnız Sanadır.”</p>
+      <footer>Buhârî, Davât 7 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-59">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-61">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-61">
+  <div class="card-top">
+    <span class="badge">62. Gün · 62. İsim</span>
+    <span class="date">4 Kasım 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُمِيت</div>
+    <h2 class="latin">el-Mümît</h2>
+  </div>
+  <p class="mean">Ölümü yaratan; her canlının ecelini takdir eden.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Her nefis ölümü tadacaktır.”</p>
+      <footer>Âl-i İmrân, 185</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Ölümü çokça hatırlayanı, Allah kalp diriliğiyle ödüllendirir.”</p>
+      <footer>Tirmizî, Kıyâmet 26 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-60">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-62">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-62">
+  <div class="card-top">
+    <span class="badge">63. Gün · 63. İsim</span>
+    <span class="date">5 Kasım 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْحَيُّ</div>
+    <h2 class="latin">el-Hayy</h2>
+  </div>
+  <p class="mean">Ezelî ve ebedî hayat sahibi; asla ölmeyen diri.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, diridir; O&#x27;ndan başka ilah yoktur.”</p>
+      <footer>Mü&#x27;min, 65</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Ey Hayy ve Kayyûm olan Allah&#x27;ım! Senin rahmetinle yardım dilerim.”</p>
+      <footer>Tirmizî, Davât 91</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-61">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-63">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-63">
+  <div class="card-top">
+    <span class="badge">64. Gün · 64. İsim</span>
+    <span class="date">6 Kasım 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْقَيُّوم</div>
+    <h2 class="latin">el-Kayyûm</h2>
+  </div>
+  <p class="mean">Kendi zâtıyla var olan ve bütün varlığı ayakta tutan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O&#x27;nu ne uyuklama tutar ne de uyku.”</p>
+      <footer>Bakara, 255</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Ayetel Kürsî, Kur&#x27;an&#x27;ın en büyük ayetidir.”</p>
+      <footer>Müslim, Salâtü&#x27;l-müsâfirin 258</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-62">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-64">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-64">
+  <div class="card-top">
+    <span class="badge">65. Gün · 65. İsim</span>
+    <span class="date">7 Kasım 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْوَاجِد</div>
+    <h2 class="latin">el-Vâcid</h2>
+  </div>
+  <p class="mean">Dilediğini dilediği anda bulan; hiçbir şeye muhtaç olmayan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, hiçbir şeye ihtiyacı olmayandır; övülmeye lâyıktır.”</p>
+      <footer>Bakara, 267</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Zenginlik mal çokluğu değil, gönül zenginliğidir.”</p>
+      <footer>Buhârî, Rikâk 15</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-63">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-65">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-65">
+  <div class="card-top">
+    <span class="badge">66. Gün · 66. İsim</span>
+    <span class="date">8 Kasım 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمَاجِد</div>
+    <h2 class="latin">el-Mâcid</h2>
+  </div>
+  <p class="mean">Şanı yüce, ikramı bol; şerefi sonsuz olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Rabbim çok yücedir, çok ikram sahibidir.”</p>
+      <footer>Hûd, 73 (mânâ)</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah cömerttir, cömertliği sever; ahlâk güzelliğini sever.”</p>
+      <footer>Tirmizî, Edeb 41</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-64">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-66">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-66">
+  <div class="card-top">
+    <span class="badge">67. Gün · 67. İsim</span>
+    <span class="date">9 Kasım 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْوَاحِد</div>
+    <h2 class="latin">el-Vâhid</h2>
+  </div>
+  <p class="mean">Zâtında, sıfatlarında ve fiillerinde ortakı bulunmayan tek.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“De ki: O Allah birdir.”</p>
+      <footer>İhlâs, 1</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kim &#x27;Lâ ilâhe illallâh&#x27; der ve buna kalpten inanırsa cennete girer.”</p>
+      <footer>Buhârî, Îmân 33 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-65">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-67">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-67">
+  <div class="card-top">
+    <span class="badge">68. Gün · 68. İsim</span>
+    <span class="date">10 Kasım 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الصَّمَد</div>
+    <h2 class="latin">es-Samed</h2>
+  </div>
+  <p class="mean">Hiçbir şeye ihtiyacı olmayan, her şeyin kendisine muhtaç olduğu.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah Samed&#x27;dir (hiçbir şeye ihtiyacı yoktur).”</p>
+      <footer>İhlâs, 2</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İhlâs sûresi Kur&#x27;an&#x27;ın üçte birine denktir.”</p>
+      <footer>Buhârî, Fedâilü&#x27;l-Kur&#x27;an 13</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-66">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-68">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-68">
+  <div class="card-top">
+    <span class="badge">69. Gün · 69. İsim</span>
+    <span class="date">11 Kasım 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْقَادِر</div>
+    <h2 class="latin">el-Kâdir</h2>
+  </div>
+  <p class="mean">Her şeye gücü yeten; dilediğini dilediği gibi yapan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah her şeye gücü yetendir.”</p>
+      <footer>Bakara, 20</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;tan isteyin; çünkü O&#x27;nun hazineleri tükenmez.”</p>
+      <footer>Müslim, Birr 55 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-67">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-69">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-69">
+  <div class="card-top">
+    <span class="badge">70. Gün · 70. İsim</span>
+    <span class="date">12 Kasım 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُقْتَدِر</div>
+    <h2 class="latin">el-Muktedir</h2>
+  </div>
+  <p class="mean">Kudretini dilediği gibi kullanan, her şeye tam anlamıyla muktedir.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah her şeye gücü yeten mutlak kudret sahibidir.”</p>
+      <footer>Kehf, 45</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ın takdir ettiği olur; hiçbir güç O&#x27;nun dilemesini engelleyemez.”</p>
+      <footer>Müslim, Kader 1 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-68">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-70">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-70">
+  <div class="card-top">
+    <span class="badge">71. Gün · 71. İsim</span>
+    <span class="date">13 Kasım 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُقَدِّم</div>
+    <h2 class="latin">el-Mukaddim</h2>
+  </div>
+  <p class="mean">Dilediğini öne geçiren, hayırda önde olmayı nasip eden.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Hayırda yarışın.”</p>
+      <footer>Bakara, 148</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ım! Geçmiş ve gelecek günahlarımı bağışla.”</p>
+      <footer>Müslim, Salât 205</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-69">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-71">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-71">
+  <div class="card-top">
+    <span class="badge">72. Gün · 72. İsim</span>
+    <span class="date">14 Kasım 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُؤَخِّر</div>
+    <h2 class="latin">el-Muahhir</h2>
+  </div>
+  <p class="mean">Dilediğini geriye bırakan; her şeyi hikmetli bir zamana erteleyen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah onları belli bir vakte kadar erteler.”</p>
+      <footer>İbrâhîm, 42</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Sabret; Allah&#x27;ın gecikmesi sandığın şey, senin için hayırlı olanın zamanıdır.”</p>
+      <footer>Tirmizî, Davât 115 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-70">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-72">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-72">
+  <div class="card-top">
+    <span class="badge">73. Gün · 73. İsim</span>
+    <span class="date">15 Kasım 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْأَوَّل</div>
+    <h2 class="latin">el-Evvel</h2>
+  </div>
+  <p class="mean">Başlangıcı olmayan; her şeyden önce var olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, Evvel&#x27;dir, Âhir&#x27;dir, Zâhir&#x27;dir, Bâtın&#x27;dır.”</p>
+      <footer>Hadîd, 3</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ım! Sen Evvel&#x27;sin, Senden önce hiçbir şey yoktur.”</p>
+      <footer>Müslim, Zikir 61</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-71">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-73">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-73">
+  <div class="card-top">
+    <span class="badge">74. Gün · 74. İsim</span>
+    <span class="date">16 Kasım 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْآخِر</div>
+    <h2 class="latin">el-Âhir</h2>
+  </div>
+  <p class="mean">Sonu olmayan; her şey yok olduktan sonra da bâkî kalan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O&#x27;nun zâtı dışında her şey yok olacaktır.”</p>
+      <footer>Kasas, 88</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Sen Âhir&#x27;sin, Senden sonra hiçbir şey yoktur.”</p>
+      <footer>Müslim, Zikir 61</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-72">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-74">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-74">
+  <div class="card-top">
+    <span class="badge">75. Gün · 75. İsim</span>
+    <span class="date">17 Kasım 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الزَّاهِر</div>
+    <h2 class="latin">ez-Zâhir</h2>
+  </div>
+  <p class="mean">Varlığı delilleriyle apaçık olan; her şeyde kudreti görünen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Göklerin ve yerin yaratılışında akıl sahipleri için deliller vardır.”</p>
+      <footer>Âl-i İmrân, 190</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Sen Zâhir&#x27;sin, Senin üzerinde hiçbir şey yoktur.”</p>
+      <footer>Müslim, Zikir 61</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-73">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-75">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-75">
+  <div class="card-top">
+    <span class="badge">76. Gün · 76. İsim</span>
+    <span class="date">18 Kasım 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْبَاطِن</div>
+    <h2 class="latin">el-Bâtın</h2>
+  </div>
+  <p class="mean">Zâtının mahiyeti akıllarla kavranılamayan; gizliliklerin sırrına sahip olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Gözler O&#x27;nu idrak edemez; O gözleri idrak eder.”</p>
+      <footer>En&#x27;âm, 103</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Sen Bâtın&#x27;sın, Senden öte hiçbir şey yoktur.”</p>
+      <footer>Müslim, Zikir 61</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-74">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-76">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-76">
+  <div class="card-top">
+    <span class="badge">77. Gün · 77. İsim</span>
+    <span class="date">19 Kasım 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْوَالِي</div>
+    <h2 class="latin">el-Vâlî</h2>
+  </div>
+  <p class="mean">Bütün varlığı yöneten, işleri idare eden mutlak hâkim.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Bütün işler Allah&#x27;a döner.”</p>
+      <footer>Şûrâ, 53</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Yönettiğiniz kimseler size Allah&#x27;ın bir emanetidir.”</p>
+      <footer>Müslim, İmâre 21 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-75">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-77">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-77">
+  <div class="card-top">
+    <span class="badge">78. Gün · 78. İsim</span>
+    <span class="date">20 Kasım 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُتَعَالِي</div>
+    <h2 class="latin">el-Müteâlî</h2>
+  </div>
+  <p class="mean">Yaratılmışlara ait tüm vasıflardan münezzeh, son derece yüce.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, gizliyi bilendir; yücedir.”</p>
+      <footer>Ra&#x27;d, 9</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kalbinde zerre kadar kibir olan kimse cennete girmez.”</p>
+      <footer>Müslim, Îmân 147</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-76">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-78">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-78">
+  <div class="card-top">
+    <span class="badge">79. Gün · 79. İsim</span>
+    <span class="date">21 Kasım 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْبَرُّ</div>
+    <h2 class="latin">el-Berr</h2>
+  </div>
+  <p class="mean">Kullarına iyilik ve ihsanı bol olan; lütfunu esirgemeyen.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz O, iyilik sahibidir, çok merhametlidir.”</p>
+      <footer>Tûr, 28</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İyilik güzel ahlâktır.”</p>
+      <footer>Müslim, Birr 14</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-77">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-79">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-79">
+  <div class="card-top">
+    <span class="badge">80. Gün · 80. İsim</span>
+    <span class="date">22 Kasım 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">التَّوَّاب</div>
+    <h2 class="latin">et-Tevvâb</h2>
+  </div>
+  <p class="mean">Tevbeleri kabul eden; kuluna dönüş kapısını hep açık tutan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah tevbeleri çok kabul edendir.”</p>
+      <footer>Bakara, 37</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Her insan hata eder; hata edenlerin en hayırlısı tevbe edenlerdir.”</p>
+      <footer>Tirmizî, Kıyâmet 49</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-78">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-80">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-80">
+  <div class="card-top">
+    <span class="badge">81. Gün · 81. İsim</span>
+    <span class="date">23 Kasım 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُنْتَقِم</div>
+    <h2 class="latin">el-Müntekim</h2>
+  </div>
+  <p class="mean">Zulmedenleri adaletiyle cezalandıran; haklının hakkını alan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah mutlak güç sahibidir, intikam sahibidir.”</p>
+      <footer>İbrâhîm, 47</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Zulmden sakının; çünkü zulm kıyamet günü karanlıklara dönüşür.”</p>
+      <footer>Müslim, Birr 56</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-79">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-81">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-81">
+  <div class="card-top">
+    <span class="badge">82. Gün · 82. İsim</span>
+    <span class="date">24 Kasım 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْعَفُوُ</div>
+    <h2 class="latin">el-Afüvv</h2>
+  </div>
+  <p class="mean">Günahları tamamen silen; af etmeyi seven.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah çok affedicidir, çok bağışlayıcıdır.”</p>
+      <footer>Hac, 60</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ım! Sen affedicisin, affetmeyi seversin; beni de affet.”</p>
+      <footer>Tirmizî, Davât 84</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-80">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-82">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-82">
+  <div class="card-top">
+    <span class="badge">83. Gün · 83. İsim</span>
+    <span class="date">25 Kasım 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الرَّءُوف</div>
+    <h2 class="latin">er-Raûf</h2>
+  </div>
+  <p class="mean">Kullarına karşı son derece şefkatli ve esirgeyici olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah insanlara karşı çok şefkatli, çok merhametlidir.”</p>
+      <footer>Bakara, 143</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah şefkatlidir; şefkat göstereni sever.”</p>
+      <footer>Müslim, Birr 77 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-81">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-83">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-83">
+  <div class="card-top">
+    <span class="badge">84. Gün · 84. İsim</span>
+    <span class="date">26 Kasım 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">مَالِكُ الْمُلْك</div>
+    <h2 class="latin">Mâlikü&#x27;l-Mülk</h2>
+  </div>
+  <p class="mean">Bütün mülkün gerçek sahibi; dilediğine dilediğini veren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“De ki: Ey mülkün sahibi olan Allah&#x27;ım!”</p>
+      <footer>Âl-i İmrân, 26</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Dünya geçici bir konaklama yeridir; asıl yurt âhirettir.”</p>
+      <footer>Buhârî, Rikâk 3 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-82">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-84">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-84">
+  <div class="card-top">
+    <span class="badge">85. Gün · 85. İsim</span>
+    <span class="date">27 Kasım 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">ذُو الْجَلَالِ وَالْإِكْرَام</div>
+    <h2 class="latin">Zü&#x27;l-Celâli ve&#x27;l-İkrâm</h2>
+  </div>
+  <p class="mean">Hem yücelik ve azamet hem de sonsuz ikram sahibi olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Celâl ve ikram sahibi Rabbinin ismi ne yücedir.”</p>
+      <footer>Rahmân, 78</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Duanızda &#x27;Yâ Ze&#x27;l-Celâli ve&#x27;l-İkrâm&#x27; demeye devam edin.”</p>
+      <footer>Tirmizî, Davât 93</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-83">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-85">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-85">
+  <div class="card-top">
+    <span class="badge">86. Gün · 86. İsim</span>
+    <span class="date">28 Kasım 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُقْسِط</div>
+    <h2 class="latin">el-Muksıt</h2>
+  </div>
+  <p class="mean">Bütün işlerinde denge ve adaleti gerçekleştiren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah adaletli davrananları sever.”</p>
+      <footer>Mâide, 42</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Adalet gösteren yöneticiler Allah katında en sevgili kimselerdir.”</p>
+      <footer>Tirmizî, Ahkâm 4 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-84">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-86">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-86">
+  <div class="card-top">
+    <span class="badge">87. Gün · 87. İsim</span>
+    <span class="date">29 Kasım 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْجَامِع</div>
+    <h2 class="latin">el-Câmi&#x27;</h2>
+  </div>
+  <p class="mean">Dağınık olanları bir araya getiren; mahşerde tüm insanları toplayan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Rabbimiz! Şüphesiz Sen insanları bir gün toplayacaksın.”</p>
+      <footer>Âl-i İmrân, 9</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Mü&#x27;minler bir bedenin organları gibidir.”</p>
+      <footer>Müslim, Birr 66</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-85">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-87">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-87">
+  <div class="card-top">
+    <span class="badge">88. Gün · 88. İsim</span>
+    <span class="date">30 Kasım 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْغَنِيُّ</div>
+    <h2 class="latin">el-Ganiyy</h2>
+  </div>
+  <p class="mean">Hiçbir şeye ihtiyacı olmayan, mutlak zengin.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah zengindir, siz ise fakirsiniz.”</p>
+      <footer>Muhammed, 38</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İki gözü tok olanın kalbi zengindir.”</p>
+      <footer>Buhârî, Rikâk 15 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-86">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-88">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-88">
+  <div class="card-top">
+    <span class="badge">89. Gün · 89. İsim</span>
+    <span class="date">1 Aralık 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمُغْنِي</div>
+    <h2 class="latin">el-Muğnî</h2>
+  </div>
+  <p class="mean">Kullarını zengin kılan; gönül ve maddi zenginlik veren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“O, zengin etti ve kâfi geldi.”</p>
+      <footer>Necm, 48</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ım! Senden hidayet, takva, iffet ve gönül zenginliği dilerim.”</p>
+      <footer>Müslim, Zikir 72</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-87">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-89">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-89">
+  <div class="card-top">
+    <span class="badge">90. Gün · 90. İsim</span>
+    <span class="date">2 Aralık 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْمَانِع</div>
+    <h2 class="latin">el-Mâni&#x27;</h2>
+  </div>
+  <p class="mean">İstemediği şeyin oluşmasını engelleyen; kullarını zarardan koruyan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah&#x27;ın açtığı rahmeti kimse tutamaz.”</p>
+      <footer>Fâtır, 2</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Senin verdiğini engelleyecek, engellediğini verecek yoktur.”</p>
+      <footer>Buhârî, Ezân 155</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-88">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-90">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-90">
+  <div class="card-top">
+    <span class="badge">91. Gün · 91. İsim</span>
+    <span class="date">3 Aralık 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الضَّارُّ</div>
+    <h2 class="latin">ed-Dârr</h2>
+  </div>
+  <p class="mean">Hikmeti gereği zarar ve sıkıntı verebilen; her şey O&#x27;nun izniyle olan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Eğer Allah sana bir zarar dilerse, O&#x27;ndan başka giderecek yoktur.”</p>
+      <footer>En&#x27;âm, 17</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Bütün insanlar toplanıp sana zarar vermek isteseler, Allah dilemedikçe veremezler.”</p>
+      <footer>Tirmizî, Kıyâmet 59</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-89">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-91">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-91">
+  <div class="card-top">
+    <span class="badge">92. Gün · 92. İsim</span>
+    <span class="date">4 Aralık 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">النَّافِع</div>
+    <h2 class="latin">en-Nâfi&#x27;</h2>
+  </div>
+  <p class="mean">Fayda ve hayırın tek kaynağı; iyiliği yaratan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Sana bir hayır dilerse, O&#x27;nun lütfunu geri çevirecek yoktur.”</p>
+      <footer>Yûnus, 107</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“İnsanların en hayırlısı, insanlara en çok faydalı olanıdır.”</p>
+      <footer>Taberânî, Evsat (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-90">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-92">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-92">
+  <div class="card-top">
+    <span class="badge">93. Gün · 93. İsim</span>
+    <span class="date">5 Aralık 2026, Cumartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">النُّور</div>
+    <h2 class="latin">en-Nûr</h2>
+  </div>
+  <p class="mean">Nûrun kaynağı; kalpleri ve gökleri aydınlatan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Allah göklerin ve yerin nûrudur.”</p>
+      <footer>Nûr, 35</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ım! Kalbime nûr ver, gözüme nûr ver.”</p>
+      <footer>Müslim, Salâtü&#x27;l-müsâfirin 187</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-91">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-93">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-93">
+  <div class="card-top">
+    <span class="badge">94. Gün · 94. İsim</span>
+    <span class="date">6 Aralık 2026, Pazar</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْهَادِي</div>
+    <h2 class="latin">el-Hâdî</h2>
+  </div>
+  <p class="mean">Doğru yolu gösteren; kullarını hidayete erdiren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Rabbin yol gösterici ve yardımcı olarak yeter.”</p>
+      <footer>Furkân, 31</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ım! Beni hidayete erdirdiklerinden eyle.”</p>
+      <footer>Tirmizî, Vitr 10</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-92">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-94">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-94">
+  <div class="card-top">
+    <span class="badge">95. Gün · 95. İsim</span>
+    <span class="date">7 Aralık 2026, Pazartesi</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْبَدِيع</div>
+    <h2 class="latin">el-Bedî&#x27;</h2>
+  </div>
+  <p class="mean">Örneksiz ve benzersiz yaratan; eşsiz sanat sahibi.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Gökleri ve yeri eşsiz yaratandır.”</p>
+      <footer>Bakara, 117</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Göklerin ve yerin yaratılışını düşünün.”</p>
+      <footer>Beyhakî, Şuab (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-93">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-95">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-95">
+  <div class="card-top">
+    <span class="badge">96. Gün · 96. İsim</span>
+    <span class="date">8 Aralık 2026, Salı</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْبَاقِي</div>
+    <h2 class="latin">el-Bâkî</h2>
+  </div>
+  <p class="mean">Varlığının sonu olmayan; ebediyen kalan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Rabbinin zâtı ise bâkîdir.”</p>
+      <footer>Rahmân, 27</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Dünya geçer, kalıcı olan Allah&#x27;ın rızasına yapılan ameldir.”</p>
+      <footer>Müslim, Zühd 1 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-94">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-96">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-96">
+  <div class="card-top">
+    <span class="badge">97. Gün · 97. İsim</span>
+    <span class="date">9 Aralık 2026, Çarşamba</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الْوَارِث</div>
+    <h2 class="latin">el-Vâris</h2>
+  </div>
+  <p class="mean">Bütün mülkün son sahibi; her şey kendisine kalan.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz yere ve üzerindekilere biz varis olacağız.”</p>
+      <footer>Meryem, 40</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Kefen bezinden başkasını götürmezsin; amelin seninle kalır.”</p>
+      <footer>Buhârî, Rikâk 42 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-95">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-97">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-97">
+  <div class="card-top">
+    <span class="badge">98. Gün · 98. İsim</span>
+    <span class="date">10 Aralık 2026, Perşembe</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الرَّشِيد</div>
+    <h2 class="latin">er-Reşîd</h2>
+  </div>
+  <p class="mean">Bütün işleri doğru ve yerinde olan; doğruya yönelten.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Doğru yol artık yanlıştan açıkça ayrılmıştır.”</p>
+      <footer>Bakara, 256</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Allah&#x27;ım! Bana doğru yolu ilham et ve nefsimin şerrinden koru.”</p>
+      <footer>Tirmizî, Davât 125 (mânâ)</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-96">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-98">Sonraki gün →</a>
+  </nav>
+</section>
+
+<section class="card" id="gun-98">
+  <div class="card-top">
+    <span class="badge">99. Gün · 99. İsim</span>
+    <span class="date">11 Aralık 2026, Cuma</span>
+  </div>
+  <div class="name-block">
+    <div class="arabic">الصَّبُور</div>
+    <h2 class="latin">es-Sabûr</h2>
+  </div>
+  <p class="mean">Son derece sabırlı; cezayı acele etmeyen, mühlet veren.</p>
+  <div class="pair">
+    <article class="box ayet">
+      <h3><span class="ico">❈</span> Günün Ayeti</h3>
+      <p>“Şüphesiz Allah sabredenlerle beraberdir.”</p>
+      <footer>Bakara, 153</footer>
+    </article>
+    <article class="box hadis">
+      <h3><span class="ico">❉</span> Günün Hadisi</h3>
+      <p>“Sabrın sonu selamet, sabır ise ışıktır.”</p>
+      <footer>Müslim, Tahâret 1</footer>
+    </article>
+  </div>
+  <nav class="pager">
+    <a href="#gun-97">← Önceki gün</a>
+    <a href="#bugun-anchor" class="mid">Bugüne dön</a>
+    <a href="#gun-0">Sonraki gün →</a>
+  </nav>
+</section>
+
+  <section class="panel index" id="panel-takvim">
+    <h2>99 Günlük Takvim</h2>
+    <div class="chips"><a href="#gun-0"><b>1</b><span>Allah</span></a>
+<a href="#gun-1"><b>2</b><span>er-Rahmân</span></a>
+<a href="#gun-2"><b>3</b><span>er-Rahîm</span></a>
+<a href="#gun-3"><b>4</b><span>el-Melik</span></a>
+<a href="#gun-4"><b>5</b><span>el-Kuddûs</span></a>
+<a href="#gun-5"><b>6</b><span>es-Selâm</span></a>
+<a href="#gun-6"><b>7</b><span>el-Mü&#x27;min</span></a>
+<a href="#gun-7"><b>8</b><span>el-Muheymin</span></a>
+<a href="#gun-8"><b>9</b><span>el-Azîz</span></a>
+<a href="#gun-9"><b>10</b><span>el-Cebbâr</span></a>
+<a href="#gun-10"><b>11</b><span>el-Mütekebbir</span></a>
+<a href="#gun-11"><b>12</b><span>el-Hâlık</span></a>
+<a href="#gun-12"><b>13</b><span>el-Bâri&#x27;</span></a>
+<a href="#gun-13"><b>14</b><span>el-Musavvir</span></a>
+<a href="#gun-14"><b>15</b><span>el-Gaffâr</span></a>
+<a href="#gun-15"><b>16</b><span>el-Kahhâr</span></a>
+<a href="#gun-16"><b>17</b><span>el-Vehhâb</span></a>
+<a href="#gun-17"><b>18</b><span>er-Razzâk</span></a>
+<a href="#gun-18"><b>19</b><span>el-Fettâh</span></a>
+<a href="#gun-19"><b>20</b><span>el-Alîm</span></a>
+<a href="#gun-20"><b>21</b><span>el-Kâbız</span></a>
+<a href="#gun-21"><b>22</b><span>el-Bâsıt</span></a>
+<a href="#gun-22"><b>23</b><span>el-Hâfıd</span></a>
+<a href="#gun-23"><b>24</b><span>er-Râfi&#x27;</span></a>
+<a href="#gun-24"><b>25</b><span>el-Muizz</span></a>
+<a href="#gun-25"><b>26</b><span>el-Müzill</span></a>
+<a href="#gun-26"><b>27</b><span>es-Semî&#x27;</span></a>
+<a href="#gun-27"><b>28</b><span>el-Basîr</span></a>
+<a href="#gun-28"><b>29</b><span>el-Hakem</span></a>
+<a href="#gun-29"><b>30</b><span>el-Adl</span></a>
+<a href="#gun-30"><b>31</b><span>el-Latîf</span></a>
+<a href="#gun-31"><b>32</b><span>el-Habîr</span></a>
+<a href="#gun-32"><b>33</b><span>el-Halîm</span></a>
+<a href="#gun-33"><b>34</b><span>el-Azîm</span></a>
+<a href="#gun-34"><b>35</b><span>el-Gafûr</span></a>
+<a href="#gun-35"><b>36</b><span>eş-Şekûr</span></a>
+<a href="#gun-36"><b>37</b><span>el-Aliyy</span></a>
+<a href="#gun-37"><b>38</b><span>el-Kebîr</span></a>
+<a href="#gun-38"><b>39</b><span>el-Hafîz</span></a>
+<a href="#gun-39"><b>40</b><span>el-Mukît</span></a>
+<a href="#gun-40"><b>41</b><span>el-Hasîb</span></a>
+<a href="#gun-41"><b>42</b><span>el-Celîl</span></a>
+<a href="#gun-42"><b>43</b><span>el-Kerîm</span></a>
+<a href="#gun-43"><b>44</b><span>er-Rakîb</span></a>
+<a href="#gun-44"><b>45</b><span>el-Mucîb</span></a>
+<a href="#gun-45"><b>46</b><span>el-Vâsi&#x27;</span></a>
+<a href="#gun-46"><b>47</b><span>el-Hakîm</span></a>
+<a href="#gun-47"><b>48</b><span>el-Vedûd</span></a>
+<a href="#gun-48"><b>49</b><span>el-Mecîd</span></a>
+<a href="#gun-49"><b>50</b><span>el-Bâis</span></a>
+<a href="#gun-50"><b>51</b><span>eş-Şehîd</span></a>
+<a href="#gun-51"><b>52</b><span>el-Hak</span></a>
+<a href="#gun-52"><b>53</b><span>el-Vekîl</span></a>
+<a href="#gun-53"><b>54</b><span>el-Kaviyy</span></a>
+<a href="#gun-54"><b>55</b><span>el-Metîn</span></a>
+<a href="#gun-55"><b>56</b><span>el-Veliyy</span></a>
+<a href="#gun-56"><b>57</b><span>el-Hamîd</span></a>
+<a href="#gun-57"><b>58</b><span>el-Muhsî</span></a>
+<a href="#gun-58"><b>59</b><span>el-Mübdî&#x27;</span></a>
+<a href="#gun-59"><b>60</b><span>el-Muîd</span></a>
+<a href="#gun-60"><b>61</b><span>el-Muhyî</span></a>
+<a href="#gun-61"><b>62</b><span>el-Mümît</span></a>
+<a href="#gun-62"><b>63</b><span>el-Hayy</span></a>
+<a href="#gun-63"><b>64</b><span>el-Kayyûm</span></a>
+<a href="#gun-64"><b>65</b><span>el-Vâcid</span></a>
+<a href="#gun-65"><b>66</b><span>el-Mâcid</span></a>
+<a href="#gun-66"><b>67</b><span>el-Vâhid</span></a>
+<a href="#gun-67"><b>68</b><span>es-Samed</span></a>
+<a href="#gun-68"><b>69</b><span>el-Kâdir</span></a>
+<a href="#gun-69"><b>70</b><span>el-Muktedir</span></a>
+<a href="#gun-70"><b>71</b><span>el-Mukaddim</span></a>
+<a href="#gun-71"><b>72</b><span>el-Muahhir</span></a>
+<a href="#gun-72"><b>73</b><span>el-Evvel</span></a>
+<a href="#gun-73"><b>74</b><span>el-Âhir</span></a>
+<a href="#gun-74"><b>75</b><span>ez-Zâhir</span></a>
+<a href="#gun-75"><b>76</b><span>el-Bâtın</span></a>
+<a href="#gun-76"><b>77</b><span>el-Vâlî</span></a>
+<a href="#gun-77"><b>78</b><span>el-Müteâlî</span></a>
+<a href="#gun-78"><b>79</b><span>el-Berr</span></a>
+<a href="#gun-79"><b>80</b><span>et-Tevvâb</span></a>
+<a href="#gun-80"><b>81</b><span>el-Müntekim</span></a>
+<a href="#gun-81"><b>82</b><span>el-Afüvv</span></a>
+<a href="#gun-82"><b>83</b><span>er-Raûf</span></a>
+<a href="#gun-83"><b>84</b><span>Mâlikü&#x27;l-Mülk</span></a>
+<a href="#gun-84"><b>85</b><span>Zü&#x27;l-Celâli ve&#x27;l-İkrâm</span></a>
+<a href="#gun-85"><b>86</b><span>el-Muksıt</span></a>
+<a href="#gun-86"><b>87</b><span>el-Câmi&#x27;</span></a>
+<a href="#gun-87"><b>88</b><span>el-Ganiyy</span></a>
+<a href="#gun-88"><b>89</b><span>el-Muğnî</span></a>
+<a href="#gun-89"><b>90</b><span>el-Mâni&#x27;</span></a>
+<a href="#gun-90"><b>91</b><span>ed-Dârr</span></a>
+<a href="#gun-91"><b>92</b><span>en-Nâfi&#x27;</span></a>
+<a href="#gun-92"><b>93</b><span>en-Nûr</span></a>
+<a href="#gun-93"><b>94</b><span>el-Hâdî</span></a>
+<a href="#gun-94"><b>95</b><span>el-Bedî&#x27;</span></a>
+<a href="#gun-95"><b>96</b><span>el-Bâkî</span></a>
+<a href="#gun-96"><b>97</b><span>el-Vâris</span></a>
+<a href="#gun-97"><b>98</b><span>er-Reşîd</span></a>
+<a href="#gun-98"><b>99</b><span>es-Sabûr</span></a></div>
+  </section>
+
+  <footer class="note">
+    Panel 99 günlük bir döngüdür; her gün başka bir isim, ayet ve hadis gösterir.<br>
+    Namaz vakitleri Aladhan servisinden Diyanet hesaplama yöntemiyle canlı alınır;
+    internet bağlantısı gerekir.<br>
+    Ayet ve hadis metinleri anlam özetidir; ibadet ve fıkıh konularında
+    güvenilir kaynaklardan teyit edilmesi tavsiye edilir.
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var ILLER = [
+[1,"Adana",37.0000,35.3200],
+[2,"Adıyaman",37.7600,38.2800],
+[3,"Afyonkarahisar",38.7600,30.5400],
+[4,"Ağrı",39.7200,43.0500],
+[5,"Amasya",40.6500,35.8300],
+[6,"Ankara",39.9300,32.8600],
+[7,"Antalya",36.9000,30.7000],
+[8,"Artvin",41.1800,41.8200],
+[9,"Aydın",37.8500,27.8400],
+[10,"Balıkesir",39.6500,27.8800],
+[11,"Bilecik",40.1500,29.9800],
+[12,"Bingöl",38.8800,40.5000],
+[13,"Bitlis",38.4000,42.1100],
+[14,"Bolu",40.7400,31.6100],
+[15,"Burdur",37.7200,30.2900],
+[16,"Bursa",40.1900,29.0600],
+[17,"Çanakkale",40.1500,26.4100],
+[18,"Çankırı",40.6000,33.6200],
+[19,"Çorum",40.5500,34.9500],
+[20,"Denizli",37.7800,29.0900],
+[21,"Diyarbakır",37.9100,40.2400],
+[22,"Edirne",41.6800,26.5600],
+[23,"Elazığ",38.6800,39.2200],
+[24,"Erzincan",39.7500,39.4900],
+[25,"Erzurum",39.9000,41.2700],
+[26,"Eskişehir",39.7800,30.5200],
+[27,"Gaziantep",37.0700,37.3800],
+[28,"Giresun",40.9100,38.3900],
+[29,"Gümüşhane",40.4600,39.4800],
+[30,"Hakkari",37.5800,43.7400],
+[31,"Hatay",36.2000,36.1600],
+[32,"Isparta",37.7600,30.5500],
+[33,"Mersin",36.8100,34.6400],
+[34,"İstanbul",41.0100,28.9800],
+[35,"İzmir",38.4200,27.1400],
+[36,"Kars",40.6000,43.0900],
+[37,"Kastamonu",41.3900,33.7800],
+[38,"Kayseri",38.7300,35.4900],
+[39,"Kırklareli",41.7300,27.2200],
+[40,"Kırşehir",39.1500,34.1600],
+[41,"Kocaeli",40.8500,29.8800],
+[42,"Konya",37.8700,32.4800],
+[43,"Kütahya",39.4200,29.9800],
+[44,"Malatya",38.3500,38.3100],
+[45,"Manisa",38.6200,27.4300],
+[46,"Kahramanmaraş",37.5800,36.9300],
+[47,"Mardin",37.3100,40.7400],
+[48,"Muğla",37.2200,28.3600],
+[49,"Muş",38.7300,41.4900],
+[50,"Nevşehir",38.6200,34.7100],
+[51,"Niğde",37.9700,34.6800],
+[52,"Ordu",40.9800,37.8800],
+[53,"Rize",41.0200,40.5200],
+[54,"Sakarya",40.7800,30.4000],
+[55,"Samsun",41.2900,36.3300],
+[56,"Siirt",37.9300,41.9400],
+[57,"Sinop",42.0300,35.1500],
+[58,"Sivas",39.7500,37.0200],
+[59,"Tekirdağ",40.9800,27.5100],
+[60,"Tokat",40.3100,36.5500],
+[61,"Trabzon",41.0000,39.7200],
+[62,"Tunceli",39.1100,39.5500],
+[63,"Şanlıurfa",37.1600,38.7900],
+[64,"Uşak",38.6800,29.4100],
+[65,"Van",38.4900,43.3800],
+[66,"Yozgat",39.8200,34.8000],
+[67,"Zonguldak",41.4500,31.7900],
+[68,"Aksaray",38.3700,34.0300],
+[69,"Bayburt",40.2600,40.2300],
+[70,"Karaman",37.1800,33.2200],
+[71,"Kırıkkale",39.8500,33.5200],
+[72,"Batman",37.8800,41.1300],
+[73,"Şırnak",37.5200,42.4600],
+[74,"Bartın",41.6400,32.3400],
+[75,"Ardahan",41.1100,42.7000],
+[76,"Iğdır",39.9200,44.0400],
+[77,"Yalova",40.6500,29.2700],
+[78,"Karabük",41.2000,32.6200],
+[79,"Kilis",36.7200,37.1200],
+[80,"Osmaniye",37.0700,36.2500],
+[81,"Düzce",40.8400,31.1600]
+  ];
+  var BASLANGIC = new Date("2026-09-04T00:00:00");
+  var VAKITLER = [
+    ["Imsak", "\u0130msak"], ["Sunrise", "G\u00fcne\u015f"], ["Dhuhr", "\u00d6\u011fle"],
+    ["Asr", "\u0130kindi"], ["Maghrib", "Ak\u015fam"], ["Isha", "Yats\u0131"]
+  ];
+  var GUNLER = ["Pazar", "Pazartesi", "Sal\u0131", "\u00c7ar\u015famba", "Per\u015fembe",
+    "Cuma", "Cumartesi"];
+  var AYLAR = ["Ocak", "\u015eubat", "Mart", "Nisan", "May\u0131s", "Haziran", "Temmuz",
+    "A\u011fustos", "Eyl\u00fcl", "Ekim", "Kas\u0131m", "Aral\u0131k"];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var iki = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  /* ---- 1) Butonlar: panel ac/kapa ---- */
+  function baglaToggle(btnId, panelId, acik, kapali) {
+    var btn = $(btnId), pnl = $(panelId);
+    if (!btn || !pnl) { return; }
+    btn.addEventListener("click", function () {
+      var open = pnl.classList.toggle("open");
+      btn.textContent = open ? kapali : acik;
+      if (open) { pnl.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  }
+  baglaToggle("btn-takvim", "panel-takvim",
+    "\u2756 99 G\u00fcnl\u00fck Takvimi A\u00e7", "\u2756 Takvimi Kapat");
+  baglaToggle("btn-vakit", "panel-vakit",
+    "\u25d1 Namaz Vakitlerini G\u00f6ster", "\u25d1 Namaz Vakitlerini Kapat");
+  baglaToggle("btn-zikir", "panel-zikir",
+    "\u2734 Zikirmatik & Salavat", "\u2734 Zikirmati\u011f\u0131 Kapat");
+
+  /* ---- Yaklasan dini gunler (Diyanet takvimi) ---- */
+  var DINI = [
+    ["2026-12-10", "\u00dc\u00e7 Aylar\u0131n Ba\u015flang\u0131c\u0131", "1 Receb"],
+    ["2026-12-10", "Regaib Kandili", "1 Receb"],
+    ["2027-01-04", "Mira\u00e7 Kandili", "26 Receb"],
+    ["2027-01-22", "Berat Kandili", "14 \u015eaban"],
+    ["2027-02-08", "Ramazan Ba\u015flang\u0131c\u0131", "1 Ramazan"],
+    ["2027-03-05", "Kadir Gecesi", "26 Ramazan"],
+    ["2027-03-08", "Ramazan Bayram\u0131 Arefesi", "29 Ramazan"],
+    ["2027-03-09", "Ramazan Bayram\u0131 (1. G\u00fcn)", "1 \u015eevval"],
+    ["2027-05-15", "Kurban Bayram\u0131 Arefesi", "9 Zilhicce"],
+    ["2027-05-16", "Kurban Bayram\u0131 (1. G\u00fcn)", "10 Zilhicce"],
+    ["2027-06-06", "Hicri Y\u0131lba\u015f\u0131", "1 Muharrem"],
+    ["2027-06-15", "A\u015fure G\u00fcn\u00fc", "10 Muharrem"],
+    ["2027-08-13", "Mevlid Kandili", "11 R.Evvel"],
+    ["2027-11-29", "\u00dc\u00e7 Aylar\u0131n Ba\u015flang\u0131c\u0131", "1 Receb"],
+    ["2027-12-02", "Regaib Kandili", "4 Receb"],
+    ["2027-12-24", "Mira\u00e7 Kandili", "26 Receb"],
+    ["2028-01-11", "Berat Kandili", "14 \u015eaban"],
+    ["2028-01-28", "Ramazan Ba\u015flang\u0131c\u0131", "1 Ramazan"],
+    ["2028-02-22", "Kadir Gecesi", "26 Ramazan"],
+    ["2028-02-25", "Ramazan Bayram\u0131 Arefesi", "29 Ramazan"],
+    ["2028-02-26", "Ramazan Bayram\u0131 (1. G\u00fcn)", "1 \u015eevval"],
+    ["2028-05-04", "Kurban Bayram\u0131 Arefesi", "9 Zilhicce"],
+    ["2028-05-05", "Kurban Bayram\u0131 (1. G\u00fcn)", "10 Zilhicce"],
+    ["2028-05-25", "Hicri Y\u0131lba\u015f\u0131", "1 Muharrem"],
+    ["2028-06-03", "A\u015fure G\u00fcn\u00fc", "10 Muharrem"],
+    ["2028-08-02", "Mevlid Kandili", "11 R.Evvel"],
+    ["2028-11-18", "\u00dc\u00e7 Aylar\u0131n Ba\u015flang\u0131c\u0131", "1 Receb"],
+    ["2028-11-23", "Regaib Kandili", "6 Receb"],
+    ["2028-12-13", "Mira\u00e7 Kandili", "26 Receb"],
+    ["2028-12-30", "Berat Kandili", "14 \u015eaban"]
+  ];
+
+  function diniYaz() {
+    var liste = $("dini-liste");
+    if (!liste) { return; }
+    var n = new Date();
+    var bugun = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    liste.textContent = "";
+    var yazilan = 0;
+    for (var i = 0; i < DINI.length && yazilan < 4; i++) {
+      var p = DINI[i][0].split("-");
+      var t = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      var kalan = Math.round((t - bugun) / 86400000);
+      if (kalan < 0) { continue; }
+      var li = document.createElement("li");
+      if (yazilan === 0) { li.className = "yakin"; }
+      var ad = document.createElement("span");
+      ad.className = "ad";
+      ad.textContent = DINI[i][1];
+      var tar = document.createElement("span");
+      tar.className = "tar";
+      tar.textContent = t.getDate() + " " + AYLAR[t.getMonth()] + " " + t.getFullYear() +
+        ", " + GUNLER[t.getDay()] + "  \u00b7  " + DINI[i][2];
+      var k = document.createElement("span");
+      k.className = "kalan";
+      k.textContent = kalan === 0 ? "Bug\u00fcn" :
+        (kalan === 1 ? "Yar\u0131n" : kalan + " g\u00fcn kald\u0131");
+      li.appendChild(ad);
+      li.appendChild(tar);
+      li.appendChild(k);
+      liste.appendChild(li);
+      yazilan++;
+    }
+    if (yazilan === 0) {
+      var bos = document.createElement("li");
+      bos.textContent = "Takvim verisi g\u00fcncellenmelidir.";
+      liste.appendChild(bos);
+    }
+  }
+  diniYaz();
+
+  /* ---- 2) Gunun ismi: tarihe gore otomatik secim ---- */
+  function gunuAyarla() {
+    var simdi = new Date();
+    var bugun = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate());
+    var fark = Math.floor((bugun - BASLANGIC) / 86400000);
+    var i = ((fark % 99) + 99) % 99;
+    var hedef = $("gun-" + i);
+    if (!hedef) { return; }
+    var hepsi = document.querySelectorAll(".card");
+    for (var k = 0; k < hepsi.length; k++) { hepsi[k].classList.remove("today"); }
+    hedef.classList.add("today");
+    var satir = document.querySelector(".today-line");
+    if (satir) {
+      satir.textContent = "Bug\u00fcn: " + bugun.getDate() + " " +
+        AYLAR[bugun.getMonth()] + " " + bugun.getFullYear() + ", " +
+        GUNLER[bugun.getDay()];
+    }
+  }
+  gunuAyarla();
+
+  /* ---- 3) Canli saat ---- */
+  var veri = null;
+  function saatYaz() {
+    var d = new Date();
+    $("saat").textContent = iki(d.getHours()) + ":" + iki(d.getMinutes()) +
+      ":" + iki(d.getSeconds());
+    sonrakiYaz(d);
+  }
+
+  function dakika(hhmm) {
+    var p = String(hhmm).slice(0, 5).split(":");
+    return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+  }
+
+  function sonrakiYaz(d) {
+    if (!veri) { return; }
+    var suan = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    var sira = [], i;
+    for (i = 0; i < VAKITLER.length; i++) {
+      var t = veri.timings[VAKITLER[i][0]];
+      if (t) { sira.push({ ad: VAKITLER[i][1], dk: dakika(t), saat: String(t).slice(0, 5) }); }
+    }
+    var hedef = null, aktif = null;
+    for (i = 0; i < sira.length; i++) {
+      if (sira[i].dk > suan && !hedef) { hedef = sira[i]; }
+      if (sira[i].dk <= suan) { aktif = sira[i]; }
+    }
+    if (!hedef) { hedef = { ad: sira[0].ad, dk: sira[0].dk + 1440, saat: sira[0].saat }; }
+    var kalan = hedef.dk - suan;
+    var s = Math.floor(kalan / 60), dk = Math.floor(kalan % 60),
+        sn = Math.floor((kalan * 60) % 60);
+    $("sonraki").textContent = "";
+    var b = document.createElement("b");
+    b.textContent = hedef.ad + " (" + hedef.saat + ")";
+    $("sonraki").appendChild(document.createTextNode("Sonraki vakit: "));
+    $("sonraki").appendChild(b);
+    $("sonraki").appendChild(document.createTextNode(
+      "  \u00b7  Kalan s\u00fcre: " + iki(s) + ":" + iki(dk) + ":" + iki(sn)));
+    var kutular = document.querySelectorAll("#vakit-listesi .t");
+    for (i = 0; i < kutular.length; i++) {
+      var ad = kutular[i].getAttribute("data-ad");
+      if (aktif && ad === aktif.ad) { kutular[i].classList.add("active"); }
+      else { kutular[i].classList.remove("active"); }
+    }
+  }
+
+  /* ---- 4) Vakitleri getir ---- */
+  function ilBul(plaka) {
+    for (var i = 0; i < ILLER.length; i++) {
+      if (ILLER[i][0] === plaka) { return ILLER[i]; }
+    }
+    return ILLER[0];
+  }
+
+  function listeYaz() {
+    var kap = $("vakit-listesi");
+    kap.textContent = "";
+    for (var i = 0; i < VAKITLER.length; i++) {
+      var t = veri.timings[VAKITLER[i][0]];
+      if (!t) { continue; }
+      var box = document.createElement("div");
+      box.className = "t";
+      box.setAttribute("data-ad", VAKITLER[i][1]);
+      var s = document.createElement("small");
+      s.textContent = VAKITLER[i][1];
+      var g = document.createElement("strong");
+      g.textContent = String(t).slice(0, 5);
+      box.appendChild(s);
+      box.appendChild(g);
+      kap.appendChild(box);
+    }
+  }
+
+  function getir() {
+    var plaka = parseInt($("il-secim").value, 10);
+    var il = ilBul(plaka);
+    var d = new Date();
+    var gun = iki(d.getDate()) + "-" + iki(d.getMonth() + 1) + "-" + d.getFullYear();
+    var url = "https://api.aladhan.com/v1/timings/" + gun +
+      "?latitude=" + il[2] + "&longitude=" + il[3] + "&method=13";
+    $("vakit-uyari").textContent = "";
+    $("sehir-satir").textContent = il[1] + " \u00b7 vakitler y\u00fckleniyor\u2026";
+    fetch(url, { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) { throw new Error("servis"); }
+        return r.json();
+      })
+      .then(function (j) {
+        veri = j.data;
+        listeYaz();
+        $("sehir-satir").textContent = il[1] + " \u00b7 " + d.getDate() + " " +
+          AYLAR[d.getMonth()] + " " + d.getFullYear() + ", " + GUNLER[d.getDay()];
+        var h = veri.date && veri.date.hijri ? veri.date.hijri : null;
+        $("vakit-meta").textContent = (h ?
+          "Hicri: " + h.day + " " + h.month.en + " " + h.year + "  \u00b7  " : "") +
+          "Hesaplama: Diyanet \u0130\u015fleri Ba\u015fkanl\u0131\u011f\u0131 y\u00f6ntemi" +
+          "  \u00b7  Vakitler " + il[1] + " merkezi i\u00e7indir.";
+        sonrakiYaz(new Date());
+      })
+      .catch(function () {
+        $("vakit-uyari").textContent =
+          "Vakitler al\u0131namad\u0131. \u0130nternet ba\u011flant\u0131n\u0131z\u0131 kontrol edip tekrar deneyin.";
+        $("sehir-satir").textContent = il[1];
+      });
+  }
+
+  $("btn-getir").addEventListener("click", getir);
+  $("il-secim").addEventListener("change", getir);
+  $("btn-vakit").addEventListener("click", function () {
+    if (!veri) { getir(); }
+  });
+
+  /* ---- Zikirmatik ---- */
+  var ZIKIRLER = [
+    ["salavat-kisa", "Salavat (K\u0131sa)",
+     "\u0635\u064e\u0644\u064e\u0651\u0649 \u0627\u0644\u0644\u0651\u0670\u0647\u064f \u0639\u064e\u0644\u064e\u0649 \u0645\u064f\u062d\u064e\u0645\u064e\u0651\u062f",
+     "Sallall\u00e2hu al\u00e2 Muhammed",
+     "Allah'\u0131n rahmet ve esenli\u011fi Muhammed'in \u00fczerine olsun."],
+    ["salavat-serife", "Salev\u00e2t-\u0131 \u015eer\u00eefe",
+     "\u0627\u0644\u0644\u0651\u0647\u064f\u0645\u064e\u0651 \u0635\u064e\u0644\u0650\u0651 \u0639\u064e\u0644\u064e\u0649 \u0633\u064e\u064a\u0650\u0651\u062f\u0650\u0646\u064e\u0627 \u0645\u064f\u062d\u064e\u0645\u064e\u0651\u062f\u064d \u0648\u064e\u0639\u064e\u0644\u064e\u0649 \u0622\u0644\u0650\u0647\u0650 \u0648\u064e\u0635\u064e\u062d\u0652\u0628\u0650\u0647\u0650 \u0648\u064e\u0633\u064e\u0644\u0650\u0651\u0645",
+     "All\u00e2h\u00fcmme salli al\u00e2 seyyidin\u00e2 Muhammedin ve al\u00e2 \u00e2lih\u00ee ve sahbih\u00ee ve sellim",
+     "Allah'\u0131m! Efendimiz Muhammed'e, ailesine ve ashab\u0131na rahmet ve selam eyle."],
+    ["salavat-ibrahimiyye", "Salev\u00e2t-\u0131 \u0130br\u00e2himiyye",
+     "\u0627\u0644\u0644\u0651\u0647\u064f\u0645\u064e\u0651 \u0635\u064e\u0644\u0650\u0651 \u0639\u064e\u0644\u064e\u0649 \u0645\u064f\u062d\u064e\u0645\u064e\u0651\u062f\u064d \u0648\u064e\u0639\u064e\u0644\u064e\u0649 \u0622\u0644\u0650 \u0645\u064f\u062d\u064e\u0645\u064e\u0651\u062f",
+     "All\u00e2h\u00fcmme salli al\u00e2 Muhammedin ve al\u00e2 \u00e2li Muhammed",
+     "Namazlarda okunan salavat; Peygamber'e ve ehl-i beytine rahmet duas\u0131."],
+    ["salavat-munciye", "Sal\u00e2t-\u0131 M\u00fcnciye",
+     "\u0627\u0644\u0644\u0651\u0647\u064f\u0645\u064e\u0651 \u0635\u064e\u0644\u0650\u0651 \u0639\u064e\u0644\u064e\u0649 \u0645\u064f\u062d\u064e\u0645\u064e\u0651\u062f\u064d \u0635\u064e\u0644\u064e\u0627\u0629\u064b \u062a\u064f\u0646\u0652\u062c\u0650\u064a\u0646\u064e\u0627 \u0628\u0650\u0647\u064e\u0627 \u0645\u0650\u0646\u0652 \u062c\u064e\u0645\u0650\u064a\u0639\u0650 \u0627\u0644\u0623\u064e\u0647\u0652\u0648\u064e\u0627\u0644\u0650 \u0648\u064e\u0627\u0644\u0652\u0623\u064e\u0641\u0652\u0627\u062a",
+     "All\u00e2h\u00fcmme salli al\u00e2 Muhammedin sal\u00e2ten t\u00fcnc\u00een\u00e2 bih\u00e2 min cem\u00ee'i'l-ehv\u00e2li ve'l-\u00e2f\u00e2t",
+     "S\u0131k\u0131nt\u0131 ve bel\u00e2lardan kurtulmak i\u00e7in okunan salavat."],
+    ["salavat-fatih", "Sal\u00e2t-\u0131 F\u00e2tih",
+     "\u0627\u0644\u0644\u0651\u0647\u064f\u0645\u064e\u0651 \u0635\u064e\u0644\u0650\u0651 \u0639\u064e\u0644\u064e\u0649 \u0633\u064e\u064a\u0650\u0651\u062f\u0650\u0646\u064e\u0627 \u0645\u064f\u062d\u064e\u0645\u064e\u0651\u062f\u0650\u0646\u0650 \u0627\u0644\u0652\u0641\u064e\u0627\u062a\u0650\u062d\u0650 \u0644\u0650\u0645\u064e\u0627 \u0623\u064f\u063a\u0652\u0644\u0650\u0642",
+     "All\u00e2h\u00fcmme salli al\u00e2 seyyidin\u00e2 Muhammedini'l-f\u00e2tihi lim\u00e2 u\u011flik",
+     "Kapal\u0131 kap\u0131lar\u0131n a\u00e7\u0131lmas\u0131 niyetiyle okunan salavat."],
+    ["subhanallah", "S\u00fcbh\u00e2nall\u00e2h",
+     "\u0633\u064f\u0628\u0652\u062d\u064e\u0627\u0646\u064e \u0627\u0644\u0644\u0651\u0670\u0647", "S\u00fcbh\u00e2nall\u00e2h",
+     "Allah her t\u00fcrl\u00fc eksiklikten m\u00fcnezzehtir. (Tesbih \u00b7 33)"],
+    ["elhamdulillah", "Elhamd\u00fclill\u00e2h",
+     "\u0627\u0644\u0652\u062d\u064e\u0645\u0652\u062f\u064f \u0644\u0650\u0644\u0651\u0670\u0647", "Elhamd\u00fclill\u00e2h",
+     "Hamd Allah'a mahsustur. (Tahmid \u00b7 33)"],
+    ["allahuekber", "All\u00e2h\u00fc ekber",
+     "\u0627\u0644\u0644\u0651\u0670\u0647\u064f \u0623\u064e\u0643\u0652\u0628\u064e\u0631", "All\u00e2h\u00fc ekber",
+     "Allah en b\u00fcy\u00fckt\u00fcr. (Tekbir \u00b7 33)"],
+    ["kelime-i-tevhid", "Kelime-i Tevhid",
+     "\u0644\u064e\u0627 \u0625\u0650\u0644\u0670\u0647\u064e \u0625\u0650\u0644\u064e\u0651\u0627 \u0627\u0644\u0644\u0651\u0670\u0647", "L\u00e2 il\u00e2he illall\u00e2h",
+     "Allah'tan ba\u015fka ilah yoktur."],
+    ["estagfirullah", "\u0130stif\u011ff\u00e2r",
+     "\u0623\u064e\u0633\u0652\u062a\u064e\u063a\u0652\u0641\u0650\u0631\u064f \u0627\u0644\u0644\u0651\u0670\u0647", "Esta\u011ffirull\u00e2h",
+     "Allah'tan ba\u011f\u0131\u015flanma dilerim."],
+    ["havle", "Havle ve Kuvvet",
+     "\u0644\u064e\u0627 \u062d\u064e\u0648\u0652\u0644\u064e \u0648\u064e\u0644\u064e\u0627 \u0642\u064f\u0648\u064e\u0651\u0629\u064e \u0625\u0650\u0644\u064e\u0651\u0627 \u0628\u0650\u0627\u0644\u0644\u0651\u0670\u0647",
+     "L\u00e2 havle vel\u00e2 kuvvete ill\u00e2 bill\u00e2h",
+     "G\u00fc\u00e7 ve kuvvet ancak Allah'\u0131nd\u0131r."],
+    ["hasbunallah", "Hasbunall\u00e2h",
+     "\u062d\u064e\u0633\u0652\u0628\u064f\u0646\u064e\u0627 \u0627\u0644\u0644\u0651\u0670\u0647\u064f \u0648\u064e\u0646\u0650\u0639\u0652\u0645\u064e \u0627\u0644\u0652\u0648\u064e\u0643\u0650\u064a\u0644",
+     "Hasbunall\u00e2hu ve ni'mel-vek\u00eel",
+     "Allah bize yeter; O ne g\u00fczel vekildir."]
+  ];
+
+  var KEY = "esmaul_husna_zikirmatik_v1";
+  var sayimlar = {};
+  function oku() {
+    try {
+      var s = window.localStorage.getItem(KEY);
+      sayimlar = s ? JSON.parse(s) : {};
+    } catch (err) { sayimlar = {}; }
+  }
+  function yaz() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(sayimlar)); }
+    catch (err) { /* kay\u0131t yap\u0131lamazsa say\u0131m yaln\u0131zca bu oturumda tutulur */ }
+  }
+  oku();
+
+  var zsec = $("zikir-secim");
+  for (var zi = 0; zi < ZIKIRLER.length; zi++) {
+    var o = document.createElement("option");
+    o.value = ZIKIRLER[zi][0];
+    o.textContent = ZIKIRLER[zi][1];
+    zsec.appendChild(o);
+  }
+
+  function aktifZikir() {
+    for (var i = 0; i < ZIKIRLER.length; i++) {
+      if (ZIKIRLER[i][0] === zsec.value) { return ZIKIRLER[i]; }
+    }
+    return ZIKIRLER[0];
+  }
+
+  function zikirYaz() {
+    var z = aktifZikir();
+    var say = sayimlar[z[0]] || 0;
+    var hedef = parseInt($("hedef-secim").value, 10) || 0;
+    $("zikir-ar").textContent = z[2];
+    $("zikir-lat").textContent = z[3];
+    $("zikir-mean").textContent = z[4];
+    $("zikir-sayi").textContent = say;
+    var toplam = 0, k;
+    for (k in sayimlar) {
+      if (Object.prototype.hasOwnProperty.call(sayimlar, k)) { toplam += sayimlar[k]; }
+    }
+    var oran = hedef > 0 ? Math.min(100, (say % hedef === 0 && say > 0 ? 100 : (say % hedef) / hedef * 100)) : 0;
+    $("zikir-bar").style.width = oran + "%";
+    var bilgi = hedef > 0 ?
+      ("Hedef " + hedef + "  \u00b7  Tamamlanan tur: " + Math.floor(say / hedef) +
+       "  \u00b7  Bu turda: " + (say % hedef)) :
+      "Hedef se\u00e7ilmedi";
+    $("zikir-info").textContent = bilgi +
+      "  \u00b7  T\u00fcm zikirlerde toplam: " + toplam +
+      "  \u00b7  Say\u0131mlar taray\u0131c\u0131n\u0131zda saklan\u0131r.";
+  }
+
+  $("tap").addEventListener("click", function () {
+    var z = aktifZikir();
+    sayimlar[z[0]] = (sayimlar[z[0]] || 0) + 1;
+    yaz();
+    zikirYaz();
+  });
+  $("zikir-geri").addEventListener("click", function () {
+    var z = aktifZikir();
+    sayimlar[z[0]] = Math.max(0, (sayimlar[z[0]] || 0) - 1);
+    yaz();
+    zikirYaz();
+  });
+  $("zikir-sifir").addEventListener("click", function () {
+    sayimlar[aktifZikir()[0]] = 0;
+    yaz();
+    zikirYaz();
+  });
+  $("zikir-hepsi").addEventListener("click", function () {
+    if (window.confirm("T\u00fcm zikir say\u0131mlar\u0131 s\u0131f\u0131rlanacak. Onaylıyor musunuz?")) {
+      sayimlar = {};
+      yaz();
+      zikirYaz();
+    }
+  });
+  zsec.addEventListener("change", zikirYaz);
+  $("hedef-secim").addEventListener("change", zikirYaz);
+  zikirYaz();
+
+  setInterval(saatYaz, 1000);
+  saatYaz();
+  setInterval(function () { if (veri) { getir(); } }, 15 * 60 * 1000);
+  setInterval(gunuAyarla, 60 * 1000);
+  setInterval(diniYaz, 60 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
